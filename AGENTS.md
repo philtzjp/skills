@@ -17,21 +17,13 @@
 | `japanese` | 日本語での応答・文章作成・編集・校正、コミットメッセージ・PR 説明・ドキュメント・UI 文言を書く時 |
 | `turborepo` | 新規パッケージ追加・`turbo.json` / `pnpm-workspace.yaml` / `tsconfig` 編集・`apps/` や `packages/` の構成変更時 |
 | `conventions` | git の commit-msg hook から呼ぶ書式の検査器。hook が検査器がないと止めた時、検査の結果を確かめる時。中身は philtz-organizer-bot が philtzjp/organizer-bot の検査器と philtzjp/.github の `conventions.yml` から写すので、直接編集しない |
-| `issue-branch-pr-flow` | `github` に統合済み。`github` への案内のみ |
-| `japanese-writing` | `japanese` に統合済み。`japanese` への案内のみ |
-| `commit-and-git` | `github` に統合済み。`github` への案内のみ |
 | `cursor-hook-authoring` | Cursor Cloud Agent 環境で Git hook 連鎖（commit-msg、Co-authored-by 付与・除去）を設計・実装・検証する時 |
 | `db` | データベースの選定・スキーマ定義・接続設定・マイグレーション・既存レコードの一括変換時 |
 | `hono` | Hono による HTTP API（OpenAPI スキーマ、エラー形式、ルーティング、認証方式、ヘルスチェック等）の設計・実装・変更時 |
 | `errorpage` | エラー応答（404 / 410 / 301 の使い分け、soft 404 の回避、HTML / Markdown / problem+json の出し分け、エラーページ）の設計・実装時 |
 | `analytics` | アクセス解析（Google Analytics と Consent Mode、Cookie バナー、Cloudflare Web Analytics 等）の実装・変更時 |
 | `e2etest` | ユーザー向け主要フロー / UI 変更 / フロー成功条件変更後の E2E テスト作成・実行時。e2e を使う Philtz の方針。`e2e` と一緒に入れる |
-| `e2e` | e2e（https://e2e.com/）でテストを書く・実行する・直す時の API と CLI。npm の e2e パッケージに同梱されたスキルを `scripts/sync-e2e-skill.sh <版>` で写すので、直接編集しない。写した版は `VERSION` にある |
-| `data-migration` | `db` に統合済み。`db` への案内のみ |
-| `api-design` | `hono` に統合済み。`hono` への案内のみ |
-| `typescript-monorepo` | `turborepo` に統合済み。`turborepo` への案内のみ |
-| `google-analytics` | `analytics` に統合済み。`analytics` への案内のみ |
-| `e2e-testing` | `e2etest` に統合済み。`e2etest` への案内のみ |
+| `e2e` | e2e（https://e2e.com/）でテストを書く・実行する・直す時の API と CLI。npm の e2e パッケージに同梱されたスキルを写すので、直接編集しない。写した版は `VERSION` にある |
 | `refresh-skills` | 作業開始時のホームのスキルの確認・更新時、作業対象リポジトリに残ったスキルのコピーを移行する時、スキル追加・削除・リネーム時の正本・シンボリックリンク・スキル表の突き合わせ時 |
 | `skill-escalation` | 既存スキル通りに進まない時、Web 検索で異なる情報が得られた時、条件の厳守が最良の結果を妨げる時に、スキルの改良を正本リポジトリへ提案する時 |
 | `skill-selection` | ホームに導入するスキルを決める時、作業に必要なスキルを追加する時、不要になったスキルを外す時、リポジトリ固有のスキルを置くか判断する時 |
@@ -69,13 +61,13 @@ GitHub Issue 本体・Issue コメント・PR 本文・PR コメントを書く 
 | Anthropic Claude Fable 5 | `✳︎ Anthropic Claude Fable 5` |
 | OpenAI GPT-5.5 | `✳︎ OpenAI GPT-5.5` |
 | OpenAI GPT-5.2-Codex | `✳︎ OpenAI GPT-5.2-Codex` |
-| SpaceX Composer 2.5 | `✳︎ SpaceX Composer 2.5` |
+| SpaceXSI Composer 2.5 | `✳︎ SpaceXSI Composer 2.5` |
 
 # スキル運用
 
 本リポジトリ内でスキルを追加・改変・選定する際は、以下のメタスキルに従う:
 
-- `refresh-skills`: スキル追加・削除・リネーム時の正本・シンボリックリンク・スキル表の突き合わせ。本リポジトリではスキルを削除・リネームせず、統合先への案内に置き換える
+- `refresh-skills`: スキル追加・削除・リネーム時の正本・シンボリックリンク・スキル表の突き合わせ
 - `skill-selection`: ホームに導入するスキルの選び方
 - `skill-escalation`: スキルの改良提案を本リポジトリへ Issue として起票
 - `github`: Git / GitHub 操作の規約と、パッチ以外の実装作業の Issue / PR フロー

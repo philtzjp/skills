@@ -1,6 +1,6 @@
 ---
 name: skill-selection
-description: どのスキルを導入するか決める。全員が入れる既定のスキル、作業に応じて追加するスキル、npx skills によるホームへの導入と削除、統合済みの旧スキルを入れない判断、リポジトリ固有のスキルを置くかどうかの判断を定義する。スキルを初めて導入するとき、philtzjp/skills に新しいスキルが追加されたとき、作業に必要なスキルが入っていないとき、不要になったスキルを外すときに使う。
+description: どのスキルを導入するか決める。全員が入れる既定のスキル、作業に応じて追加するスキル、npx skills によるホームへの導入と削除、リポジトリ固有のスキルを置くかどうかの判断を定義する。スキルを初めて導入するとき、philtzjp/skills に新しいスキルが追加されたとき、作業に必要なスキルが入っていないとき、不要になったスキルを外すときに使う。
 ---
 
 # skill-selection
@@ -53,20 +53,6 @@ DISABLE_TELEMETRY=1 npx skills add philtzjp/skills -g -a claude-code -a codex -a
 ```
 
 refresh-skills、skill-selection、skill-escalation は導入しません。スキルの追加、削除、更新、移行は `npx skills` を直接使って行います。手順は https://raw.githubusercontent.com/philtzjp/startingpoint/main/START.md にあります。
-
-## 入れないスキル
-
-次は統合済みの旧スキルで、中身は統合先への案内だけです。導入しないでください。
-
-| 旧スキル | 代わりに入れるスキル |
-| --- | --- |
-| commit-and-git、issue-branch-pr-flow | github |
-| japanese-writing | japanese |
-| typescript-monorepo | turborepo |
-| api-design | hono |
-| data-migration | db |
-| e2e-testing | e2etest |
-| google-analytics | analytics |
 
 ## 外す
 
