@@ -51,36 +51,19 @@ DISABLE_TELEMETRY=1 pnpm dlx skills add philtzjp/skills --list
 ### Technology
 
 <details>
-<summary>One canonical source for multiple AI agents</summary>
+<summary>Directory layout and symlinks</summary>
 <br>
 
-Every skill lives under `.agents/skills/<name>/SKILL.md` as the single source of truth. `.claude/skills/<name>` points to `../../.agents/skills/<name>` via a relative symlink, and `CLAUDE.md` symlinks to `AGENTS.md`.
-
-| Agent | Where it reads skills | Where it reads repository instructions |
-| --- | --- | --- |
-| Claude Code | `.claude/skills/<name>` | `CLAUDE.md` |
-| Codex CLI | `.agents/skills/<name>` | `AGENTS.md` |
-| Cursor | `.agents/skills/<name>` | `AGENTS.md` |
-| GitHub Copilot | `.agents/skills/<name>` | `AGENTS.md` |
+Skills are plain Markdown files under `.agents/skills/<name>/SKILL.md`. `.claude/skills/<name>` symlinks to `../../.agents/skills/<name>`, and `CLAUDE.md` symlinks to `AGENTS.md`.
 
 </details>
 
 <details>
-<summary>Context-dependent loading via frontmatter</summary>
+<summary>Mirrored skills</summary>
 <br>
 
-Each `SKILL.md` defines `name` and `description` in YAML frontmatter. Agents inspect the `description` to load a skill only when the current task matches its trigger conditions, keeping the base context focused and concise.
-
-</details>
-
-<details>
-<summary>Automated and external skill synchronization</summary>
-<br>
-
-Two skills are mirrored from upstream sources and should not be edited directly in this repository:
-
-- `conventions` is synced automatically by `philtz-organizer-bot` from `philtzjp/organizer-bot` and `philtzjp/.github/conventions.yml`.
-- `e2e` is copied from the bundled skill inside the `e2e` npm package, with the synced version recorded in `.agents/skills/e2e/VERSION`.
+- `conventions` is synced by `philtz-organizer-bot` from `philtzjp/organizer-bot` and `philtzjp/.github`.
+- `e2e` is copied from the `e2e` npm package, with the version noted in `.agents/skills/e2e/VERSION`.
 
 </details>
 
@@ -90,50 +73,34 @@ Two skills are mirrored from upstream sources and should not be edited directly 
 <summary>Available skills</summary>
 <br>
 
-| Skill | Scope |
+| Skill | Summary |
 | --- | --- |
-| `github` | Issue, branch, commit, PR, squash merge via `philtz-organizer-bot`, and release conventions |
-| `japanese` | Natural Japanese writing, translation, and proofreading for responses, docs, commits, and UI copy |
-| `turborepo` | Turborepo and pnpm monorepo structure, shared tsconfig, workspace dependencies, and `turbo.json` |
-| `conventions` | Commit message linter CLI invoked by git `commit-msg` hooks |
-| `db` | Database selection, Drizzle ORM schema and migrations for Neon and Cloudflare D1, and data migrations |
-| `hono` | HTTP API design with Hono, `@hono/zod-openapi`, RFC 9457 errors, auth, health checks, and `@hono/mcp` |
-| `errorpage` | HTTP error responses, 404/410/301 selection, content negotiation, and Problem Details |
-| `analytics` | Google Analytics with Consent Mode, cookie banners, and Cloudflare Web Analytics |
-| `e2etest` | Philtz guidelines for writing and running web and mobile E2E tests with `e2e` |
-| `e2e` | Upstream API and CLI reference bundled with the `e2e` test runner |
-| `m4l-project` | Max for Live device authoring, `.maxpat` / `.amxd` generation, UI, installation, and release packaging |
+| `github` | Git and GitHub workflow |
+| `japanese` | Japanese writing and proofreading |
+| `turborepo` | Turborepo and pnpm monorepos |
+| `conventions` | Commit message linter CLI |
+| `db` | Neon, Cloudflare D1, and Drizzle ORM |
+| `hono` | Hono HTTP APIs and OpenAPI |
+| `errorpage` | HTTP error responses and pages |
+| `analytics` | Google Analytics and Cloudflare Web Analytics |
+| `e2etest` | Philtz E2E testing rules for `e2e` |
+| `e2e` | Bundled `e2e` API and CLI reference |
+| `m4l-project` | Max for Live device authoring |
 
 </details>
 
 <details>
-<summary>Repository structure</summary>
+<summary>Structure and license</summary>
 <br>
 
 ```text
 .
-├── .agents/
-│   └── skills/        # Canonical skill definitions (<name>/SKILL.md)
-├── .claude/
-│   └── skills/        # Relative symlinks to ../../.agents/skills/<name>
-├── AGENTS.md          # Repository rules, skill table, and signature conventions
+├── .agents/skills/    # Skill Markdown files
+├── .claude/skills/    # Symlinks to .agents/skills/
+├── AGENTS.md          # Rules and skill table
 ├── CLAUDE.md          # Symlink to AGENTS.md
-├── LICENSE
-├── README.md
-└── .gitignore
+└── LICENSE            # MIT
 ```
-
-</details>
-
-<details>
-<summary>License and links</summary>
-<br>
-
-| Item | Value |
-| --- | --- |
-| License | [MIT](./LICENSE) |
-| Official Website | https://philtz.com |
-| Starting point | https://github.com/philtzjp/startingpoint |
 
 </details>
 
@@ -177,36 +144,19 @@ DISABLE_TELEMETRY=1 pnpm dlx skills add philtzjp/skills --list
 ### テクノロジー
 
 <details>
-<summary>複数の AI エージェントで正本を共有します</summary>
+<summary>ファイル配置とシンボリックリンク</summary>
 <br>
 
-すべてのスキルは `.agents/skills/<name>/SKILL.md` を正本として管理しています。`.claude/skills/<name>` から `../../.agents/skills/<name>` へ相対シンボリックリンクを張り、`CLAUDE.md` も `AGENTS.md` へのシンボリックリンクにしています。
-
-| エージェント | スキルの参照先 | リポジトリ指示の参照先 |
-| --- | --- | --- |
-| Claude Code | `.claude/skills/<name>` | `CLAUDE.md` |
-| Codex CLI | `.agents/skills/<name>` | `AGENTS.md` |
-| Cursor | `.agents/skills/<name>` | `AGENTS.md` |
-| GitHub Copilot | `.agents/skills/<name>` | `AGENTS.md` |
+スキルの正本は `.agents/skills/<name>/SKILL.md` に置いた Markdown ファイルです。`.claude/skills/<name>` から `../../.agents/skills/<name>` へ、`CLAUDE.md` から `AGENTS.md` へシンボリックリンクを張っています。
 
 </details>
 
 <details>
-<summary>frontmatter で必要な場面だけ読み込みます</summary>
+<summary>外部から写しているスキル</summary>
 <br>
 
-各 `SKILL.md` の YAML frontmatter に `name` と `description` を定義しています。エージェントは `description` を参照して該当する作業のときだけスキルを読み込むため、不要な規約でコンテキストを圧迫しません。
-
-</details>
-
-<details>
-<summary>外部の正本から自動で同期します</summary>
-<br>
-
-次の 2 つのスキルは外部の正本から写しているため、本リポジトリでは直接編集しません。
-
-- `conventions` は `philtz-organizer-bot` が `philtzjp/organizer-bot` と `philtzjp/.github` の `conventions.yml` から自動で同期します。
-- `e2e` は npm の `e2e` パッケージに同梱されたスキルを写しています。同期したバージョンは `.agents/skills/e2e/VERSION` に記録しています。
+- `conventions` は `philtz-organizer-bot` が `philtzjp/organizer-bot` と `philtzjp/.github` から写しています。
+- `e2e` は npm の `e2e` パッケージから写しており、バージョンを `.agents/skills/e2e/VERSION` に記録しています。
 
 </details>
 
@@ -216,49 +166,33 @@ DISABLE_TELEMETRY=1 pnpm dlx skills add philtzjp/skills --list
 <summary>利用可能なスキル</summary>
 <br>
 
-| スキル | 対象領域 |
+| スキル | 概要 |
 | --- | --- |
-| `github` | Issue 起票、ブランチ、コミット、PR、`philtz-organizer-bot` による squash マージ、リリースの規約 |
-| `japanese` | 日本語での応答、翻訳、校正、コミットメッセージ、ドキュメント、UI 文言の作成指針 |
-| `turborepo` | Turborepo と pnpm によるモノレポ構成、共有 tsconfig、ワークスペース依存、`turbo.json` |
-| `conventions` | git の `commit-msg` hook から呼び出すコミットメッセージ書式の検査器 |
-| `db` | Neon と Cloudflare D1 のデータベース選定、Drizzle ORM のスキーマ、マイグレーション、データ移行 |
-| `hono` | Hono による HTTP API 設計、`@hono/zod-openapi`、RFC 9457 エラー、認証、ヘルスチェック、`@hono/mcp` |
-| `errorpage` | エラー応答、404 と 410 と 301 の使い分け、コンテントネゴシエーション、Problem Details |
-| `analytics` | Google Analytics と Consent Mode、Cookie バナー、Cloudflare Web Analytics の実装 |
-| `e2etest` | `e2e` を使った Web とモバイルの E2E テスト作成および実行における Philtz の方針 |
-| `e2e` | `e2e` パッケージに同梱された API と CLI のリファレンス |
-| `m4l-project` | Max for Live デバイスの開発、`.maxpat` と `.amxd` の生成、UI 設計、インストール、リリース梱包 |
+| `github` | Git と GitHub の運用規約 |
+| `japanese` | 日本語の文章作成と校正 |
+| `turborepo` | Turborepo と pnpm のモノレポ構成 |
+| `conventions` | コミットメッセージ書式の検査器 |
+| `db` | Neon、Cloudflare D1、Drizzle ORM |
+| `hono` | Hono による HTTP API と OpenAPI |
+| `errorpage` | HTTP エラー応答とエラーページ |
+| `analytics` | Google Analytics と Cloudflare Web Analytics |
+| `e2etest` | `e2e` を使う E2E テストの方針 |
+| `e2e` | `e2e` 同梱の API と CLI リファレンス |
+| `m4l-project` | Max for Live デバイスの開発 |
 
 </details>
 
 <details>
-<summary>リポジトリ構成</summary>
+<summary>構成とライセンス</summary>
 <br>
 
 ```text
 .
-├── .agents/
-│   └── skills/        # スキル定義の正本（<name>/SKILL.md）
-├── .claude/
-│   └── skills/        # ../../.agents/skills/<name> への相対シンボリックリンク
-├── AGENTS.md          # リポジトリ運用ルール、スキル表、署名規約
+├── .agents/skills/    # スキルの Markdown ファイル
+├── .claude/skills/    # .agents/skills/ へのシンボリックリンク
+├── AGENTS.md          # 運用ルールとスキル表
 ├── CLAUDE.md          # AGENTS.md へのシンボリックリンク
-├── LICENSE
-├── README.md
-└── .gitignore
+└── LICENSE            # MIT
 ```
-
-</details>
-
-<details>
-<summary>ライセンスとリンク</summary>
-<br>
-
-| 項目 | 値 |
-| --- | --- |
-| ライセンス | [MIT](./LICENSE) |
-| 公式サイト | https://philtz.com |
-| スターティングポイント | https://github.com/philtzjp/startingpoint |
 
 </details>
