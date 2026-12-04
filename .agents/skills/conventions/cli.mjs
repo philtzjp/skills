@@ -7615,10 +7615,12 @@ var semanticLintPrompt = (message) => {
     "You receive only the description part of a commit subject. The type and scope were already checked by other rules, so do not judge them, and do not mention them in your reason.",
     "",
     "Rules:",
-    "- The description MUST clearly describe a specific change (what was changed and/or why)",
+    "- The description MUST convey the essence of the change concisely (aim for roughly 30 Japanese characters or fewer; summarized noun phrases joined with '\u30FB' are encouraged)",
+    "- Do NOT fail a concise summary just because it omits implementation details, reasons, or individual items",
     "- FAIL if the description is meaningless, nonsensical, placeholder-like, or does not describe an actual change",
-    "- FAIL examples: 'a', 'test', 'update', 'changes', 'main \u306E\u5909\u66F4\u3092\u53D6\u308A\u8FBC\u3080'",
-    "- PASS examples: '\u30C1\u30FC\u30E0\u306E\u89AA\u3092\u5BA3\u8A00\u306E\u9806\u306B\u4F5C\u308B', '\u547D\u540D\u898F\u5247\u3092\u8FFD\u52A0\u3059\u308B', 'Environment \u3092\u6D88\u3059\u6E96\u5099\u3068\u3057\u3066 protect \u3092\u5916\u305B\u308B\u3088\u3046\u306B\u3059\u308B'",
+    "- FAIL if the description exhaustively lists many individual changes or includes means/reasons (e.g. '\u301C\u3057\u3066', '\u301C\u3059\u308B\u305F\u3081') making it overly long instead of summarizing; instruct the author to summarize concisely",
+    "- FAIL examples: 'a', 'test', 'update', 'changes', 'main \u306E\u5909\u66F4\u3092\u53D6\u308A\u8FBC\u3080', '\u4F1A\u8A71\u306E\u30E2\u30C7\u30EB\u3092 Auto \u306B\u56FA\u5B9A\u3057\u3001\u30E2\u30C7\u30EB\u3092\u9078\u3079\u308B\u30B9\u30EC\u30C3\u30C9\u3068\u79D8\u5BC6\u306E\u30B9\u30EC\u30C3\u30C9\u3068 Abliterated Large V2 \u3092\u8DB3\u3059'",
+    "- PASS examples: '\u30C1\u30FC\u30E0\u306E\u89AA\u3092\u5BA3\u8A00\u306E\u9806\u306B\u4F5C\u308B', '\u547D\u540D\u898F\u5247\u3092\u8FFD\u52A0\u3059\u308B', '\u4F1A\u8A71\u306E\u30E2\u30C7\u30EB\u306E\u56FA\u5B9A\u30FB\u30B9\u30EC\u30C3\u30C9\u6A5F\u80FD\u3068\u65B0\u898F\u30E2\u30C7\u30EB\u306E\u8FFD\u52A0'",
     "",
     `Description: ${description}`
   ].join("\n");
