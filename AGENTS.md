@@ -17,17 +17,12 @@
 | `japanese` | 日本語での応答・文章作成・編集・校正、コミットメッセージ・PR 説明・ドキュメント・UI 文言を書く時 |
 | `turborepo` | 新規パッケージ追加・`turbo.json` / `pnpm-workspace.yaml` / `tsconfig` 編集・`apps/` や `packages/` の構成変更時 |
 | `conventions` | git の commit-msg hook から呼ぶ書式の検査器。hook が検査器がないと止めた時、検査の結果を確かめる時。中身は philtz-organizer-bot が philtzjp/organizer-bot の検査器と philtzjp/.github の `conventions.yml` から写すので、直接編集しない |
-| `cursor-hook-authoring` | Cursor Cloud Agent 環境で Git hook 連鎖（commit-msg、Co-authored-by 付与・除去）を設計・実装・検証する時 |
 | `db` | データベースの選定・スキーマ定義・接続設定・マイグレーション・既存レコードの一括変換時 |
 | `hono` | Hono による HTTP API（OpenAPI スキーマ、エラー形式、ルーティング、認証方式、ヘルスチェック等）の設計・実装・変更時 |
 | `errorpage` | エラー応答（404 / 410 / 301 の使い分け、soft 404 の回避、HTML / Markdown / problem+json の出し分け、エラーページ）の設計・実装時 |
 | `analytics` | アクセス解析（Google Analytics と Consent Mode、Cookie バナー、Cloudflare Web Analytics 等）の実装・変更時 |
 | `e2etest` | ユーザー向け主要フロー / UI 変更 / フロー成功条件変更後の E2E テスト作成・実行時。e2e を使う Philtz の方針。`e2e` と一緒に入れる |
 | `e2e` | e2e（https://e2e.com/）でテストを書く・実行する・直す時の API と CLI。npm の e2e パッケージに同梱されたスキルを写すので、直接編集しない。写した版は `VERSION` にある |
-| `refresh-skills` | 作業開始時のホームのスキルの確認・更新時、作業対象リポジトリに残ったスキルのコピーを移行する時、スキル追加・削除・リネーム時の正本・シンボリックリンク・スキル表の突き合わせ時 |
-| `skill-escalation` | 既存スキル通りに進まない時、Web 検索で異なる情報が得られた時、条件の厳守が最良の結果を妨げる時に、スキルの改良を正本リポジトリへ提案する時 |
-| `skill-selection` | ホームに導入するスキルを決める時、作業に必要なスキルを追加する時、不要になったスキルを外す時、リポジトリ固有のスキルを置くか判断する時 |
-| `knowledge-elicitation` | 暗黙知を対話で引き出す時（傾聴・インタビュー・曖昧な回答の具体化・過去の意思決定の掘り下げ・前提への挑戦・矛盾の統合・動機の引き出し・思考の精緻化）。Rogers 傾聴・DICE・CDM・悪魔の代弁者・弁証法的探究・動機づけ面接 OARS・ナラティブ引き出し・ソクラテス式質問の 8 技法を統合 |
 | `m4l-project` | Max for Live デバイス、`.maxpat` / `.amxd`、Max JS、MIDI/Audio I/O、Presentation UI、Ableton User Library インストール、リリース梱包を追加・変更する時 |
 
 # 署名規約（Issue / PR / コメント）
@@ -65,9 +60,4 @@ GitHub Issue 本体・Issue コメント・PR 本文・PR コメントを書く 
 
 # スキル運用
 
-本リポジトリ内でスキルを追加・改変・選定する際は、以下のメタスキルに従う:
-
-- `refresh-skills`: スキル追加・削除・リネーム時の正本・シンボリックリンク・スキル表の突き合わせ
-- `skill-selection`: ホームに導入するスキルの選び方
-- `skill-escalation`: スキルの改良提案を本リポジトリへ Issue として起票
-- `github`: Git / GitHub 操作の規約と、パッチ以外の実装作業の Issue / PR フロー
+本リポジトリ内でスキルを追加・改変・削除する際は、`.agents/skills/<name>/SKILL.md` の正本、`.claude/skills/<name>` の相対シンボリックリンク、本ファイルのスキル表、および frontmatter の `name` を一致させ、`github` スキルの規約に従って Issue と PR で進める。

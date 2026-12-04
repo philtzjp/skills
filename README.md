@@ -35,8 +35,6 @@ https://raw.githubusercontent.com/philtzjp/startingpoint/main/START.md を curl 
 DISABLE_TELEMETRY=1 pnpm dlx skills add philtzjp/skills -a claude-code -a codex -a cursor -s github -s japanese -s turborepo -y
 ```
 
-作業に応じて追加するスキルの選び方は `.agents/skills/skill-selection/SKILL.md` を、更新とプロジェクトに残ったコピーの移行は `.agents/skills/refresh-skills/SKILL.md` を参照してください。
-
 `AGENTS.md` は Codex CLI / GitHub Copilot / Cursor などが、`CLAUDE.md` は Claude Code がプロジェクトのコンテキストとして読み込む設定ファイルです。本リポジトリでは `CLAUDE.md` を `AGENTS.md` への symlink としています。
 
 ## License
