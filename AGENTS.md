@@ -21,8 +21,7 @@
 | `hono` | Hono による HTTP API（OpenAPI スキーマ、エラー形式、ルーティング、認証方式、ヘルスチェック等）の設計・実装・変更時 |
 | `errorpage` | エラー応答（404 / 410 / 301 の使い分け、soft 404 の回避、HTML / Markdown / problem+json の出し分け、エラーページ）の設計・実装時 |
 | `analytics` | アクセス解析（Google Analytics と Consent Mode、Cookie バナー、Cloudflare Web Analytics 等）の実装・変更時 |
-| `e2etest` | ユーザー向け主要フロー / UI 変更 / フロー成功条件変更後の E2E テスト作成・実行時。e2e を使う Philtz の方針。`e2e` と一緒に入れる |
-| `e2e` | e2e（https://e2e.com/）でテストを書く・実行する・直す時の API と CLI。npm の e2e パッケージに同梱されたスキルを写すので、直接編集しない。写した版は `VERSION` にある |
+| `e2e` | ユーザー向け主要フロー・UI 変更・フロー成功条件変更後の E2E テスト作成・実行・デバッグ時。`SKILL.md` に Philtz の方針を置き、npm の `e2e` パッケージ同梱の API・CLI リファレンスを `references/` に写している（写したバージョンは `VERSION`、`references/` 配下は直接編集しない） |
 | `m4l-project` | Max for Live デバイス、`.maxpat` / `.amxd`、Max JS、MIDI/Audio I/O、Presentation UI、Ableton User Library インストール、リリース梱包を追加・変更する時 |
 | `favicon` | サイトの favicon 一式（favicon.svg / favicon.ico / apple-touch-icon.png）やダークモード対応アイコンの設計・生成・設置時 |
 | `html` | 意味論に基づいた HTML マークアップ、ランドマーク、見出し階層、フォーム、ARIA、アクセシビリティ改善の新規作成・修正・レビュー時 |

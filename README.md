@@ -44,7 +44,7 @@ DISABLE_TELEMETRY=1 pnpm dlx skills add philtzjp/skills --list
 ```
 
 > [!TIP]
-> Add task-specific skills such as `hono`, `db`, or `e2etest` only when your work actually requires them. Keeping the installed set minimal avoids mixing unrelated rules into your session.
+> Add task-specific skills such as `hono`, `db`, or `e2e` only when your work actually requires them. Keeping the installed set minimal avoids mixing unrelated rules into your session.
 
 4. Add `.agents/skills/`, `.claude/skills/`, and `skills-lock.json` to `.gitignore` so installed skills stay local to each environment.
 
@@ -63,7 +63,7 @@ Skills are plain Markdown files under `.agents/skills/<name>/SKILL.md`. `.claude
 <br>
 
 - `conventions` is synced by `philtz-organizer-bot` from `philtzjp/organizer-bot` and `philtzjp/.github`.
-- `e2e` is copied from the `e2e` npm package, with the version noted in `.agents/skills/e2e/VERSION`.
+- `e2e` keeps Philtz's policy in `SKILL.md` and mirrors the upstream `e2e` npm package references under `.agents/skills/e2e/references/`, with the version noted in `.agents/skills/e2e/VERSION`.
 
 </details>
 
@@ -83,8 +83,7 @@ Skills are plain Markdown files under `.agents/skills/<name>/SKILL.md`. `.claude
 | `hono` | Hono HTTP APIs and OpenAPI |
 | `errorpage` | HTTP error responses and pages |
 | `analytics` | Google Analytics and Cloudflare Web Analytics |
-| `e2etest` | Philtz E2E testing rules for `e2e` |
-| `e2e` | Bundled `e2e` API and CLI reference |
+| `e2e` | Philtz E2E testing policy and bundled `e2e` API/CLI reference |
 | `m4l-project` | Max for Live device authoring |
 | `favicon` | Minimal favicon set (`favicon.svg`, `favicon.ico`, `apple-touch-icon.png`) |
 | `html` | Semantic HTML markup and accessibility |
@@ -148,7 +147,7 @@ DISABLE_TELEMETRY=1 pnpm dlx skills add philtzjp/skills --list
 ```
 
 > [!TIP]
-> `hono`、`db`、`e2etest` のような用途別スキルは、実際にその作業を行うときだけ追加してください。導入数を最小限に保つことで、無関係な規約が混ざるのを防げます。
+> `hono`、`db`、`e2e` のような用途別スキルは、実際にその作業を行うときだけ追加してください。導入数を最小限に保つことで、無関係な規約が混ざるのを防げます。
 
 4. 導入したスキルがリポジトリにコミットされないよう、`.agents/skills/`、`.claude/skills/`、`skills-lock.json` を `.gitignore` に追加します。
 
@@ -167,7 +166,7 @@ DISABLE_TELEMETRY=1 pnpm dlx skills add philtzjp/skills --list
 <br>
 
 - `conventions` は `philtz-organizer-bot` が `philtzjp/organizer-bot` と `philtzjp/.github` から写しています。
-- `e2e` は npm の `e2e` パッケージから写しており、バージョンを `.agents/skills/e2e/VERSION` に記録しています。
+- `e2e` は `SKILL.md` に Philtz の方針を置き、npm の `e2e` パッケージ同梱のリファレンスを `.agents/skills/e2e/references/` に写しています。バージョンは `.agents/skills/e2e/VERSION` に記録しています。
 
 </details>
 
@@ -187,8 +186,7 @@ DISABLE_TELEMETRY=1 pnpm dlx skills add philtzjp/skills --list
 | `hono` | Hono による HTTP API と OpenAPI |
 | `errorpage` | HTTP エラー応答とエラーページ |
 | `analytics` | Google Analytics と Cloudflare Web Analytics |
-| `e2etest` | `e2e` を使う E2E テストの方針 |
-| `e2e` | `e2e` 同梱の API と CLI リファレンス |
+| `e2e` | `e2e` を使う E2E テストの方針と同梱の API・CLI リファレンス |
 | `m4l-project` | Max for Live デバイスの開発 |
 | `favicon` | 最少構成の favicon 一式の設計と設置 |
 | `html` | 意味論に基づいた HTML マークアップとアクセシビリティ |
