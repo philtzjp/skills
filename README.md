@@ -86,6 +86,17 @@ Skills are plain Markdown files under `.agents/skills/<name>/SKILL.md`. `.claude
 | `e2etest` | Philtz E2E testing rules for `e2e` |
 | `e2e` | Bundled `e2e` API and CLI reference |
 | `m4l-project` | Max for Live device authoring |
+| `favicon` | Minimal favicon set (`favicon.svg`, `favicon.ico`, `apple-touch-icon.png`) |
+| `html` | Semantic HTML markup and accessibility |
+| `json-ld` | Structured data with JSON-LD and schema.org |
+| `naming` | Product, company, tool, and library naming |
+| `ogp` | Search results, Open Graph, and X Cards metadata |
+| `pwa` | Progressive Web App manifest and Service Worker |
+| `robots` | Crawl and indexing control (`robots.txt`, `meta robots`, `X-Robots-Tag`) |
+| `sitemap` | XML sitemap design, generation, and `lastmod` management |
+| `url` | URL canonicalization, redirects, and `hreflang` |
+| `webmcp` | Exposing page features to AI agents via WebMCP |
+| `well-known` | Standard `/.well-known/` discovery and verification files |
 
 </details>
 
@@ -179,6 +190,17 @@ DISABLE_TELEMETRY=1 pnpm dlx skills add philtzjp/skills --list
 | `e2etest` | `e2e` を使う E2E テストの方針 |
 | `e2e` | `e2e` 同梱の API と CLI リファレンス |
 | `m4l-project` | Max for Live デバイスの開発 |
+| `favicon` | 最少構成の favicon 一式の設計と設置 |
+| `html` | 意味論に基づいた HTML マークアップとアクセシビリティ |
+| `json-ld` | JSON-LD と schema.org による構造化データ |
+| `naming` | プロダクト・会社・ツール・ライブラリの命名 |
+| `ogp` | 検索結果と共有カードのメタデータ設計 |
+| `pwa` | Web App Manifest と Service Worker による PWA 化 |
+| `robots` | robots.txt や meta robots によるクロールと索引の制御 |
+| `sitemap` | XML サイトマップの設計・生成・運用 |
+| `url` | canonical やリダイレクトによる URL 正規化 |
+| `webmcp` | WebMCP による AI エージェント向けページ機能の公開 |
+| `well-known` | `/.well-known/` 配下の標準メタデータと検証ファイル |
 
 </details>
 
