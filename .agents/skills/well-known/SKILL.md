@@ -80,7 +80,7 @@ llms.txt や ai.txt は登録されていない。これらをルート直下に
 
 ```txt
 Contact: mailto:security@example.com
-Expires: 2027-01-01T00:00:00.000Z
+Expires: 2027-12-31T00:00:00.000Z
 Preferred-Languages: ja, en
 Canonical: https://example.com/.well-known/security.txt
 Policy: https://example.com/security-policy

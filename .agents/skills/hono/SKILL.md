@@ -190,7 +190,7 @@ MCP サーバーを立てるなら、採用フレームワークに対応する�
 ## リント
 
 ```sh
-npx --yes @stoplight/spectral-cli lint openapi.json
+pnpm dlx @stoplight/spectral-cli lint openapi.json
 ```
 
 `.spectral.yaml` に `extends: ["spectral:oas"]` を置く。生成した OpenAPI 文書に対して実行し、CI に組み込む。規則を無効化して黙らせず、指摘は設計側で直す。

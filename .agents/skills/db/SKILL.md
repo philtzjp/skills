@@ -90,8 +90,8 @@ export const getDb = (env: Env) => drizzle(env.DB, { schema })
 ```
 
 ```sh
-npx wrangler d1 migrations apply <DB_NAME> --local
-npx wrangler d1 migrations apply <DB_NAME> --remote
+pnpm exec wrangler d1 migrations apply <DB_NAME> --local
+pnpm exec wrangler d1 migrations apply <DB_NAME> --remote
 ```
 
 ロールで守れない分、レビューと実行経路の制限で担保する。アプリのコードから DDL を実行できる書き方を残さない。

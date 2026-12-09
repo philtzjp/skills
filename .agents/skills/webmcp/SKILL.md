@@ -18,35 +18,39 @@ WebMCP はページの機能を構造化してエージェントに伝えるブ�
 ## 登録
 
 ```js
-const controller = new AbortController();
+if (document.modelContext) {
+  const controller = new AbortController();
 
-document.modelContext.registerTool(
-  {
-    name: "update_display_name",
-    title: "表示名を変更",
-    description: "ログイン中のユーザーの表示名を変更する。他の項目は変更しない。",
-    inputSchema: {
-      type: "object",
-      properties: {
-        displayName: { type: "string", maxLength: 50 }
+  await document.modelContext.registerTool(
+    {
+      name: "update_display_name",
+      title: "表示名を変更",
+      description: "ログイン中のユーザーの表示名を変更する。他の項目は変更しない。",
+      inputSchema: {
+        type: "object",
+        properties: {
+          displayName: { type: "string", maxLength: 50 }
+        },
+        required: ["displayName"]
       },
-      required: ["displayName"]
+      annotations: { readOnlyHint: false },
+      async execute(input, options) {
+        const res = await fetch("/api/profile/display-name", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ displayName: input.displayName }),
+          signal: options.signal
+        });
+        if (!res.ok) throw new Error("表示名を変更できませんでした。");
+        return { ok: true };
+      }
     },
-    annotations: { readOnlyHint: false },
-    async execute(input, options) {
-      const res = await fetch("/api/profile/display-name", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ displayName: input.displayName }),
-        signal: options.signal
-      });
-      if (!res.ok) throw new Error("表示名を変更できませんでした。");
-      return { ok: true };
-    }
-  },
-  { signal: controller.signal }
-);
+    { signal: controller.signal }
+  );
+}
 ```
+
+- 登録前に `document.modelContext` の存在を確認する。`registerTool` は Promise を返すため `await` してエラーを処理する。
 
 - name は 1〜128 文字、英数字と _ - . のみ。一意にする。
 - execute は Promise を返す。解決値は JSON として直列化できるデータにする。
