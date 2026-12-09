@@ -24,6 +24,17 @@
 | `e2etest` | ユーザー向け主要フロー / UI 変更 / フロー成功条件変更後の E2E テスト作成・実行時。e2e を使う Philtz の方針。`e2e` と一緒に入れる |
 | `e2e` | e2e（https://e2e.com/）でテストを書く・実行する・直す時の API と CLI。npm の e2e パッケージに同梱されたスキルを写すので、直接編集しない。写した版は `VERSION` にある |
 | `m4l-project` | Max for Live デバイス、`.maxpat` / `.amxd`、Max JS、MIDI/Audio I/O、Presentation UI、Ableton User Library インストール、リリース梱包を追加・変更する時 |
+| `favicon` | サイトの favicon 一式（favicon.svg / favicon.ico / apple-touch-icon.png）やダークモード対応アイコンの設計・生成・設置時 |
+| `html` | 意味論に基づいた HTML マークアップ、ランドマーク、見出し階層、フォーム、ARIA、アクセシビリティ改善の新規作成・修正・レビュー時 |
+| `json-ld` | JSON-LD による構造化データ（schema.org、@id、sameAs、リッチリザルト）の追加・修正・レビュー時 |
+| `naming` | プロダクト・会社・ツール・ライブラリの命名、リブランド、命名候補の評価、機能名の決定時 |
+| `ogp` | title、meta description、Open Graph、X Cards、og:image など検索結果と共有カードの実装・修正・レビュー時 |
+| `pwa` | Web App Manifest、Service Worker のキャッシュ戦略、オフライン体験、インストール導線、通知など PWA 化の実装・修正・レビュー時 |
+| `robots` | robots.txt、meta robots、X-Robots-Tag、noindex / Disallow の使い分け、AI クローラ制御の設定・修正・レビュー時 |
+| `sitemap` | XML サイトマップの設計・生成・分割、lastmod 管理、sitemap index、robots.txt での宣言の実装・修正・レビュー時 |
+| `url` | canonical、hreflang、301 / 308 / 302 / 307 リダイレクト、パラメータ URL など URL 正規化の設計・修正・レビュー時 |
+| `webmcp` | WebMCP（document.modelContext.registerTool）による AI エージェント向けページ機能公開の実装・修正・レビュー時 |
+| `well-known` | `/.well-known/` 配下（security.txt、change-password、OIDC / OAuth メタデータ、assetlinks.json 等）の設計・配信・レビュー時 |
 
 # 署名規約（Issue / PR / コメント）
 
