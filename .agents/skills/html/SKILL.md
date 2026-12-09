@@ -88,7 +88,7 @@ ARIA が要るのはネイティブ要素だけでは表せない複合コンポ
 markuplint を使う。HTML を書いたら必ず通す。
 
 ```sh
-npx --yes markuplint page.html 'src/**/*.html'
+pnpm dlx markuplint page.html 'src/**/*.html'
 ```
 
 設定は .markuplintrc に置き、プリセットを継承する。

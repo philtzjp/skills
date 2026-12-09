@@ -57,10 +57,10 @@ magick -background none -density 384 favicon.svg -define icon:auto-resize=16,32,
 magick -background '#0f2f5f' -density 384 favicon.svg -resize 180x180 -flatten -alpha off apple-touch-icon.png
 ```
 
-ない場合は npx（初回はネットワーク取得が走る）。
+ない場合は pnpm dlx（初回はネットワーク取得が走る）。
 
 ```sh
-npx --yes -p sharp node -e '
+pnpm dlx --package=sharp node -e '
 const sharp=require("sharp"), s="favicon.svg";
 for (const [out,n,bg] of [["apple-touch-icon.png",180,"#0f2f5f"],
                           ["_16.png",16,null],["_32.png",32,null],["_48.png",48,null]]) {
@@ -68,7 +68,7 @@ for (const [out,n,bg] of [["apple-touch-icon.png",180,"#0f2f5f"],
   if (bg) p=p.flatten({background:bg});
   p.png().toFile(out);
 }'
-npx --yes png-to-ico _16.png _32.png _48.png > favicon.ico && rm -f _16.png _32.png _48.png
+pnpm dlx png-to-ico _16.png _32.png _48.png > favicon.ico && rm -f _16.png _32.png _48.png
 ```
 
 - density 384 が要る。低いと拡大時にぼやける。

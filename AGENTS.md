@@ -60,13 +60,12 @@ GitHub Issue 本体・Issue コメント・PR 本文・PR コメントを書く 
 
 | エージェント | 署名 |
 | --- | --- |
-| Anthropic Claude Opus 4.8 | `✳︎ Anthropic Claude Opus 4.8` |
-| Anthropic Claude Opus 4.7 | `✳︎ Anthropic Claude Opus 4.7` |
-| Anthropic Claude Sonnet 4.6 | `✳︎ Anthropic Claude Sonnet 4.6` |
+| Anthropic Claude Opus 5.5 | `✳︎ Anthropic Claude Opus 5.5` |
+| Anthropic Claude Sonnet 5 | `✳︎ Anthropic Claude Sonnet 5` |
 | Anthropic Claude Haiku 4.5 | `✳︎ Anthropic Claude Haiku 4.5` |
-| Anthropic Claude Fable 5 | `✳︎ Anthropic Claude Fable 5` |
 | OpenAI GPT-5.5 | `✳︎ OpenAI GPT-5.5` |
 | OpenAI GPT-5.2-Codex | `✳︎ OpenAI GPT-5.2-Codex` |
+| Google Gemini 4 Neon | `✳︎ Google Gemini 4 Neon` |
 | SpaceXSI Composer 2.5 | `✳︎ SpaceXSI Composer 2.5` |
 
 # スキル運用
