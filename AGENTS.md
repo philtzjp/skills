@@ -34,6 +34,7 @@
 | `url` | canonical、hreflang、301 / 308 / 302 / 307 リダイレクト、パラメータ URL など URL 正規化の設計・修正・レビュー時 |
 | `webmcp` | WebMCP（document.modelContext.registerTool）による AI エージェント向けページ機能公開の実装・修正・レビュー時 |
 | `well-known` | `/.well-known/` 配下（security.txt、change-password、OIDC / OAuth メタデータ、assetlinks.json 等）の設計・配信・レビュー時 |
+| `semver` | Semantic Versioning 2.0.0 に基づくバージョン決定・引き上げ、破壊的変更や非推奨化の扱い、プレリリース公開、依存レンジ、Git tag との整合の設計・レビュー時 |
 
 # 署名規約（Issue / PR / コメント）
 
