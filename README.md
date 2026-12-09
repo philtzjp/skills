@@ -96,6 +96,7 @@ Skills are plain Markdown files under `.agents/skills/<name>/SKILL.md`. `.claude
 | `url` | URL canonicalization, redirects, and `hreflang` |
 | `webmcp` | Exposing page features to AI agents via WebMCP |
 | `well-known` | Standard `/.well-known/` discovery and verification files |
+| `semver` | Semantic Versioning 2.0.0, prereleases, deprecations, and tags |
 
 </details>
 
@@ -199,6 +200,7 @@ DISABLE_TELEMETRY=1 pnpm dlx skills add philtzjp/skills --list
 | `url` | canonical やリダイレクトによる URL 正規化 |
 | `webmcp` | WebMCP による AI エージェント向けページ機能の公開 |
 | `well-known` | `/.well-known/` 配下の標準メタデータと検証ファイル |
+| `semver` | Semantic Versioning 2.0.0 に基づくバージョニングとタグ運用 |
 
 </details>
 
