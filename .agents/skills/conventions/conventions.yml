@@ -18,7 +18,7 @@ commit:
     # 説明は日本語で書く
     require_japanese: true
     # true なら 1 行だけにし、本文を書かない
-    single_line: false
+    single_line: true
     # 説明に #N を書かない
     forbid_issue_numbers: true
     # 説明にカッコを書かない
