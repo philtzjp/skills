@@ -7468,7 +7468,12 @@ var checkCommitMessage = (conventions2, message, context) => {
   if (context.is_root === true && message.trim() === rules.initial_subject) {
     return checkText(conventions2, message);
   }
-  const errors = checkSubject(conventions2, subject, context.is_merge || context.on_main, context.changed_paths);
+  const errors = checkSubject(
+    conventions2,
+    subject,
+    context.is_merge || context.on_main,
+    context.changed_paths
+  );
   if (rules.single_line && lines.filter((line) => line.trim() !== "").length > 1) {
     errors.push("\u30B3\u30DF\u30C3\u30C8\u30E1\u30C3\u30BB\u30FC\u30B8\u306F 1 \u884C\u306B\u3057\u3001\u672C\u6587\u3092\u66F8\u304B\u306A\u3044");
   }
@@ -7571,7 +7576,9 @@ var checkSections = (body, rules) => {
   if (rules.forbid_unknown_sections) {
     const unknown = [...sections.keys()].filter((name) => !order.includes(name));
     if (unknown.length > 0) {
-      errors.push(`\u6C7A\u307E\u3063\u3066\u3044\u306A\u3044\u6B04\u3092\u66F8\u304B\u306A\u3044: ${unknown.join("\u3001")}\u3002\u6B04\u306F ${order.join("\u3001")} \u3060\u3051\u306B\u3059\u308B`);
+      errors.push(
+        `\u6C7A\u307E\u3063\u3066\u3044\u306A\u3044\u6B04\u3092\u66F8\u304B\u306A\u3044: ${unknown.join("\u3001")}\u3002\u6B04\u306F ${order.join("\u3001")} \u3060\u3051\u306B\u3059\u308B`
+      );
     }
     if (other_headings.length > 0) {
       errors.push(`\u898B\u51FA\u3057\u306F ## \u3060\u3051\u3092\u4F7F\u3046: ${other_headings.join("\u3001")}`);
@@ -7594,7 +7601,13 @@ var checkBody = (conventions2, rules, title, body) => {
     errors.push(...checkSubject(conventions2, title, false).map((error) => `\u30BF\u30A4\u30C8\u30EB: ${error}`));
   }
   const signature = splitSignature(rules.signature, body);
-  return [...errors, ...signature.errors, ...checkSections(stripFooters(conventions2, body).body, rules), ...checkText(conventions2, body), ...checkFooters(conventions2, body)];
+  return [
+    ...errors,
+    ...signature.errors,
+    ...checkSections(stripFooters(conventions2, body).body, rules),
+    ...checkText(conventions2, body),
+    ...checkFooters(conventions2, body)
+  ];
 };
 var checkIssue = (conventions2, title, body) => checkBody(conventions2, conventions2.issue, title, body);
 var checkPullRequest = (conventions2, title, body) => {
@@ -7627,7 +7640,7 @@ var semanticLintPrompt = (message) => {
 };
 
 // src/cli.ts
-var conventions_path = process.env.CONVENTIONS_PATH ?? (existsSync(".github/conventions.yml") ? ".github/conventions.yml" : fileURLToPath(new URL("conventions.yml", import.meta.url)));
+var conventions_path = process.env["CONVENTIONS_PATH"] ?? (existsSync(".github/conventions.yml") ? ".github/conventions.yml" : fileURLToPath(new URL("conventions.yml", import.meta.url)));
 var conventions = loadConventions(conventions_path);
 var report = (errors, context) => {
   if (errors.length === 0) {
@@ -7689,14 +7702,17 @@ var runCommitMessage = (path) => {
   if (errors.length === 0 && !isGitGeneratedSubject(conventions, message, context)) {
     errors.push(...lintSemantically(message));
   }
-  return report(errors, `\u30B3\u30DF\u30C3\u30C8\u30E1\u30C3\u30BB\u30FC\u30B8\u304C\u898F\u7D04\u306B\u5408\u3063\u3066\u3044\u307E\u305B\u3093: ${message.split("\n")[0] ?? ""}`);
+  return report(
+    errors,
+    `\u30B3\u30DF\u30C3\u30C8\u30E1\u30C3\u30BB\u30FC\u30B8\u304C\u898F\u7D04\u306B\u5408\u3063\u3066\u3044\u307E\u305B\u3093: ${message.split("\n")[0] ?? ""}`
+  );
 };
-var api_url = process.env.GITHUB_API_URL ?? "https://api.github.com";
-var repository = process.env.GITHUB_REPOSITORY ?? "";
+var api_url = process.env["GITHUB_API_URL"] ?? "https://api.github.com";
+var repository = process.env["GITHUB_REPOSITORY"] ?? "";
 var github = async (path) => {
   const response = await fetch(path.startsWith("http") ? path : `${api_url}${path}`, {
     headers: {
-      authorization: `Bearer ${process.env.GITHUB_TOKEN ?? ""}`,
+      authorization: `Bearer ${process.env["GITHUB_TOKEN"] ?? ""}`,
       accept: "application/vnd.github+json",
       "x-github-api-version": "2026-03-10"
     }
@@ -7735,8 +7751,8 @@ var checkPushEvent = async (event) => {
   return ok2;
 };
 var runGitHub = async () => {
-  const event = JSON.parse(readFileSync2(process.env.GITHUB_EVENT_PATH ?? "", "utf8"));
-  switch (process.env.GITHUB_EVENT_NAME) {
+  const event = JSON.parse(readFileSync2(process.env["GITHUB_EVENT_PATH"] ?? "", "utf8"));
+  switch (process.env["GITHUB_EVENT_NAME"]) {
     case "pull_request":
       return event.pull_request === void 0 || checkPullRequestEvent(event.pull_request);
     case "issues":
@@ -7747,7 +7763,7 @@ var runGitHub = async () => {
     case "push":
       return checkPushEvent(event);
     default:
-      console.log(`${process.env.GITHUB_EVENT_NAME ?? ""} \u306F\u691C\u67FB\u3057\u307E\u305B\u3093`);
+      console.log(`${process.env["GITHUB_EVENT_NAME"] ?? ""} \u306F\u691C\u67FB\u3057\u307E\u305B\u3093`);
       return true;
   }
 };
