@@ -77,7 +77,7 @@ Skills are plain Markdown files under `.agents/skills/<name>/SKILL.md`. `.claude
 | --- | --- |
 | `github` | Git and GitHub workflow |
 | `japanese` | Japanese writing and proofreading |
-| `turborepo` | Turborepo and pnpm monorepos |
+| `turborepo` | Vite+ and pnpm workspace structure and conventions (skill name kept as `turborepo` for compatibility) |
 | `conventions` | Commit message linter CLI |
 | `db` | Neon, Cloudflare D1, and Drizzle ORM |
 | `hono` | Hono HTTP APIs and OpenAPI |
@@ -181,7 +181,7 @@ DISABLE_TELEMETRY=1 pnpm dlx skills add philtzjp/skills --list
 | --- | --- |
 | `github` | Git と GitHub の運用規約 |
 | `japanese` | 日本語の文章作成と校正 |
-| `turborepo` | Turborepo と pnpm のモノレポ構成 |
+| `turborepo` | Vite+ と pnpm ワークスペースの構成と運用。互換性のためスキル名は `turborepo` を維持 |
 | `conventions` | コミットメッセージ書式の検査器 |
 | `db` | Neon、Cloudflare D1、Drizzle ORM |
 | `hono` | Hono による HTTP API と OpenAPI |
