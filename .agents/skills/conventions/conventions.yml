@@ -65,9 +65,18 @@ footers:
     - name: Blacksmith
       # 飾りと 1 つのリンクだけでできた行に当てる
       pattern: "(?:^|\\n)[ \\t]*(?:<sub>)?[_*]?Powered by \\[?Blacksmith\\]?(?:\\([^)\\n]*\\))?[_*]?(?:</sub>)?[ \\t]*(?=\\n|$)"
+    - name: Blacksmith の codesmith
+      # PR の本文を <!-- codesmith:footer --> と <!-- /codesmith:footer --> で囲んだ「View with [code]smith」のリンクの塊に当てる
+      pattern: "(?:^|\\n)[ \\t]*<!-- codesmith:footer -->[\\s\\S]*?<!-- /codesmith:footer -->[ \\t]*(?=\\n|$)"
+    - name: Dependabot
+      # PR の本文の終わりの「Dependabot commands and options」の <details> と、その上の区切りの線や自動マージの印の行に当てる。PR そのものには触れない
+      pattern: "(?:^|\\n)(?:[ \\t]*\\[//\\]: # \\(dependabot-automerge-(?:start|end)\\)[ \\t]*\\n(?:[ \\t]*\\n)*)*(?:[ \\t]*-{3,}[ \\t]*\\n(?:[ \\t]*\\n)*)?[ \\t]*<details>\\s*<summary>Dependabot commands and options</summary>[\\s\\S]*?</details>[ \\t]*(?=\\n|$)"
+    - name: エージェントの Co-Authored-By
+      # 本文に書かれた Co-Authored-By の行のうち、エージェントの名前のものだけに当てる。人の共著者の行と、本文の中でこの語に触れた文には当てない
+      pattern: "(?:^|\\n)[ \\t]*[Cc]o-[Aa]uthored-[Bb]y:[ \\t]*(?:Claude|Cursor|Copilot|Codex|Devin|Gemini)[^\\n<]*<[^>\\n]*>[ \\t]*(?=\\n|$)"
 
-# 中身によらず丸ごと消す bot のコメント
-deleted_bot_comments: ["vercel[bot]"]
+# 中身によらず丸ごと消す bot のコメント。Vercel、Cursor、Dependabot、Blacksmith が付けるもの。PR や Issue そのものは消さない
+deleted_bot_comments: ["vercel[bot]", "cursor[bot]", "dependabot[bot]", "blacksmith-sh[bot]"]
 
 # 書いた人によらず丸ごと消すコメント。pattern はコメントの本文全体に当てる正規表現。Issue と PR の本文には当てない
 deleted_comments:
@@ -75,6 +84,37 @@ deleted_comments:
       # 「〜ので閉じます」「この Issue を閉じます」「Closing this issue」のように、閉じることを伝えるだけのコメント。
       # 閉じたことは Issue と PR の記録に残る。「閉じたウィンドウ」のように閉じることに触れただけの文には当てない
       pattern: "(?:^|\\n)[^\\n]*(?:ので|ため|から|として|次第|ここで)[、,]?\\s*(?:この\\s*(?:Issue|PR|イシュー|プルリクエスト)\\s*(?:は|を)\\s*)?(?:閉じ|クローズし|[Cc]lose\\s*し)(?:ます|る)(?:[。．.!！]|\\s*$|\\n)|(?:^|\\n)[^\\n]*(?:この|本)\\s*(?:Issue|PR|イシュー|プルリクエスト)\\s*(?:は|を)\\s*(?:閉じ|クローズし)(?:ます|る)|^\\s*(?:Closing|Closed|Close)\\b"
+
+# エージェントが書く Issue と PR のコメントの規約。人のコメントには当てない。
+# 当てる相手は、agent_authors に一致する書き手と、先頭行が signature.prefix で始まるコメントを書いた人。
+# 手元の gh で人のアカウントから書くエージェントは、署名を書いたときだけ見分けられる。
+# コメントを消す処理は organizer-bot が Issue と PR のコメントのイベントで行う。レビューのコメントは見ない
+comments:
+    # この規約の検査、deleted_comments と deleted_bot_comments による削除、footers による本文の取り除きを、どれも行わないリポジトリ。リポジトリの名前か owner/名前 で書く
+    exclude_repos:
+        - varflux
+        - uu
+    # 書き手のログインに当てる正規表現。人のアカウントを入れない。bot 自身と、署名を付けられない外部の bot は入れない
+    agent_authors:
+        - "^(?:claude|cursor|copilot-swe-agent|codex|devin-ai-integration)\\[bot\\]$"
+    signature:
+        prefix: ✳︎
+        pattern: "^✳︎ (?:\\S+ \\S.*|[a-z0-9-]+-bot)$"
+        example: ✳︎ Anthropic Claude Opus 5.5
+        # delete は違反したコメントを消す。log は Worker のログに残すだけにする。規約が誤って多く消すときは log にする
+        action: delete
+    # 署名の行と次の空行を除いた本文の全体に当てる正規表現。機械で見分けられる、中身のない種類だけを書く。
+    # 本文の全体に当てるので、完了の語のあとに理由や結果を続けたコメントは消さない。flags の既定は u。i を付けると大文字小文字を区別しない
+    forbidden:
+        - name: 完了や状況の報告
+          flags: iu
+          pattern: "^[^\\n]{0,30}(?:完了(?:しました|いたしました|です)?|対応(?:しました|いたしました)|実装(?:しました|いたしました)|修正(?:しました|いたしました)|反映(?:しました|いたしました)|作業を終えました)[。．.!！]?$|^(?:(?:all\\s+)?(?:done|completed?|finished)|(?:task|work|implementation)\\s+(?:is\\s+)?(?:done|completed?|finished))[\\s.!]*$"
+        - name: PR を作ったことの報告
+          flags: iu
+          pattern: "^[^\\n]{0,40}(?:PR|プルリクエスト)\\s*(?:#\\d+)?\\s*(?:を|は)\\s*(?:作成|提出|用意)(?:しました|いたしました)[。．.!！]?$"
+        - name: 重複だけを伝えるコメント
+          flags: iu
+          pattern: "^(?:duplicate(?:\\s+of\\s+\\S+)?|dup|重複(?:です|のため|しています)?)[\\s。．.!！]*$|^[^\\n]{0,40}(?:と|の)重複(?:です|のため|しています|しているため)[。．.!！]?$"
 
 # コミットメッセージと、Issue と PR のタイトルに共通する規約
 subject:
