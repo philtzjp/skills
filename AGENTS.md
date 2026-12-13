@@ -17,7 +17,7 @@
 | `japanese` | 日本語での応答・文章作成・編集・校正、コミットメッセージ・PR 説明・ドキュメント・UI 文言を書く時 |
 | `turborepo` | 新規パッケージ追加・`vite.config.ts` や `pnpm-workspace.yaml`、`tsconfig.json`、`.fallowrc.jsonc` の編集・`apps/` や `packages/` の構成変更時。Vite+ と pnpm ワークスペースの方針を定義し、互換性のためスキル名は `turborepo` を維持 |
 | `conventions` | git の commit-msg hook から呼ぶ書式の検査器。hook が検査器がないと止めた時、検査の結果を確かめる時。中身は philtz-organizer-bot が philtzjp/organizer-bot の検査器と philtzjp/.github の `conventions.yml` から写すので、直接編集しない |
-| `deploy-safety` | デプロイ、リリース、wrangler、`--remote`、`secret put`、本番 DB 操作、package.json の scripts 追加、CI ワークフローの作成・変更時。デプロイは CI の `workflow_dispatch` だけ、script 名 `deploy` の禁止、`ship` と実行ガード、`pnpm pm deploy` を定義 |
+| `deploy-safety` | デプロイ、リリース、wrangler、`--remote`、`secret put`、本番 DB 操作、package.json の scripts 追加、CI ワークフローの作成・変更時。デプロイは CI の `workflow_dispatch` だけ、script 名 `deploy` の禁止、`ship` と実行ガード、`pnpm pm deploy`、確認の方針を定義 |
 | `db` | データベースの選定・スキーマ定義・接続設定・マイグレーション・既存レコードの一括変換時 |
 | `hono` | Hono による HTTP API（OpenAPI スキーマ、エラー形式、ルーティング、認証方式、ヘルスチェック等）の設計・実装・変更時 |
 | `errorpage` | エラー応答（404 / 410 / 301 の使い分け、soft 404 の回避、HTML / Markdown / problem+json の出し分け、エラーページ）の設計・実装時 |
@@ -47,7 +47,8 @@ GitHub Issue 本体・Issue コメント・PR 本文・PR コメントを書く 
 4. MUST: 署名は U+2733 EIGHT SPOKED ASTERISK (`✳︎`) で始める
 5. NEVER: 署名を本文の途中・末尾に置かない
 6. NEVER: 署名行と本文の間の空行を省略しない
-7. NEVER: 署名行に日時、ID、装飾文字、その他追加情報を含めない
+7. MUST: 署名は常に必要な情報なので、Issue、PR、コメントのすべてに付ける。Git は誰が何をどう変えたかを記録するが、どのエージェントがやったかは意図して記録しなければ残らない
+8. NEVER: 署名行に日時、ID、装飾文字、その他追加情報を含めない
 
 形式:
 
@@ -68,6 +69,12 @@ GitHub Issue 本体・Issue コメント・PR 本文・PR コメントを書く 
 | OpenAI GPT-5.2-Codex | `✳︎ OpenAI GPT-5.2-Codex` |
 | Google Gemini 4 Neon | `✳︎ Google Gemini 4 Neon` |
 | SpaceXSI Composer 2.5 | `✳︎ SpaceXSI Composer 2.5` |
+
+# 自律
+
+ロールバック不可能な作業のみ確認を行う。ビルドステップがデプロイを含む場合などに注意し、意図せぬ変更によるダウンタイムを発生させないように心がけつつ、コンテキスト的に、自律的な作業を求められている・包括的な許可を与えられていると判断できる場合は作業を継続する。
+
+エージェントがすでに実行できる操作（`pulumi up` や、Actions の `workflow_dispatch` によるデプロイなど）の許可を求めても、何も増えない。守りは確認ではなく、スキルの技術的な規則に置く。
 
 # スキル運用
 

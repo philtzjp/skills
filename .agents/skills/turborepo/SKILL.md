@@ -123,7 +123,7 @@ vp remove --filter @<repo>/api zod
 - アプリ配下のタスクは `dev`、`build`、`test` と、CI 専用の `ship` に揃える。
 - script 名に `deploy`、`clean`、`setup`、`rebuild`、`tasks`、`publish`、`pack`、`install` など pnpm の組み込みコマンド名を使わない。pnpm 11.0 以上（12.6 以降も同様）は同名の script を組み込みコマンドより優先して実行するため、`pnpm --filter X deploy <dir>` が本番デプロイを起動しうる。
 - 本番用の `ship` はアプリ配下だけに置き、ルートには置かない。`GITHUB_ACTIONS=true` と対象のトークンがなければ即座に終了するガードを付ける。
-- デプロイのワークフローは `workflow_dispatch` だけで起動し、`push`、`schedule` などの自動トリガーを置かない。main への push でデプロイしない。デプロイはコードの変更やマージとは別の手動の工程にする。
+- デプロイのワークフローは `workflow_dispatch` だけで起動し、`push`、`schedule` などの自動トリガーを置かない。main への push でデプロイしない。デプロイはマージで自動では走らず、手動の `workflow_dispatch` で行う。
 - pnpm の組み込みコマンドは `pnpm pm deploy` のように `pm` を付けて明示する。
 - ルートに `verify` タスクを定義し、整形、lint、型検査、未使用コード検査、テストを一括実行できるようにする。
 - `dev` のような常駐タスクや、ツールチェーン自身のインクリメンタルキャッシュを持つビルドタスクは `cache: false` にする。
