@@ -17,6 +17,7 @@
 | `japanese` | 日本語での応答・文章作成・編集・校正、コミットメッセージ・PR 説明・ドキュメント・UI 文言を書く時 |
 | `turborepo` | 新規パッケージ追加・`vite.config.ts` や `pnpm-workspace.yaml`、`tsconfig.json`、`.fallowrc.jsonc` の編集・`apps/` や `packages/` の構成変更時。Vite+ と pnpm ワークスペースの方針を定義し、互換性のためスキル名は `turborepo` を維持 |
 | `conventions` | git の commit-msg hook から呼ぶ書式の検査器。hook が検査器がないと止めた時、検査の結果を確かめる時。中身は philtz-organizer-bot が philtzjp/organizer-bot の検査器と philtzjp/.github の `conventions.yml` から写すので、直接編集しない |
+| `deploy-safety` | デプロイ、リリース、wrangler、`--remote`、`secret put`、本番 DB 操作、package.json の scripts 追加、CI ワークフローの作成・変更時。デプロイは CI だけ、script 名 `deploy` の禁止、`ship` と実行ガード、`pnpm pm deploy` を定義 |
 | `db` | データベースの選定・スキーマ定義・接続設定・マイグレーション・既存レコードの一括変換時 |
 | `hono` | Hono による HTTP API（OpenAPI スキーマ、エラー形式、ルーティング、認証方式、ヘルスチェック等）の設計・実装・変更時 |
 | `errorpage` | エラー応答（404 / 410 / 301 の使い分け、soft 404 の回避、HTML / Markdown / problem+json の出し分け、エラーページ）の設計・実装時 |
