@@ -79,7 +79,7 @@ Skills are plain Markdown files under `.agents/skills/<name>/SKILL.md`. `.claude
 | `japanese` | Japanese writing and proofreading |
 | `turborepo` | Vite+ and pnpm workspace structure and conventions (skill name kept as `turborepo` for compatibility) |
 | `conventions` | Commit message linter CLI |
-| `deploy-safety` | Deploy safety: CI-only deploys, no `deploy` script name, guarded `ship`, `pnpm pm deploy` |
+| `deploy-safety` | Deploy safety: CI-only `workflow_dispatch` deploys, no `deploy` script name, guarded `ship`, `pnpm pm deploy` |
 | `db` | Neon, Cloudflare D1, and Drizzle ORM |
 | `hono` | Hono HTTP APIs and OpenAPI |
 | `errorpage` | HTTP error responses and pages |
@@ -184,7 +184,7 @@ DISABLE_TELEMETRY=1 pnpm dlx skills add philtzjp/skills --list
 | `japanese` | 日本語の文章作成と校正 |
 | `turborepo` | Vite+ と pnpm ワークスペースの構成と運用。互換性のためスキル名は `turborepo` を維持 |
 | `conventions` | コミットメッセージ書式の検査器 |
-| `deploy-safety` | デプロイ安全方針。デプロイは CI だけ、`deploy` script 名の禁止、ガード付き `ship`、`pnpm pm deploy` |
+| `deploy-safety` | デプロイ安全方針。デプロイは CI の `workflow_dispatch` だけ、`deploy` script 名の禁止、ガード付き `ship`、`pnpm pm deploy` |
 | `db` | Neon、Cloudflare D1、Drizzle ORM |
 | `hono` | Hono による HTTP API と OpenAPI |
 | `errorpage` | HTTP エラー応答とエラーページ |

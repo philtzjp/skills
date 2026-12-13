@@ -17,7 +17,7 @@ description: Vite+ と pnpm ワークスペースで Philtz のリポジトリ�
 - 整形、lint、型検査は `vp check` を使う。中身は Oxfmt、oxlint、TypeScript 7 とし、`tsc --noEmit` は使わない。
 - 未使用コード、未使用依存、重複、複雑さ、セキュリティの検査は `fallow` を使う。Knip は使わない。
 - 単体テストは `vp test` を標準とし、Vitest を使う。新規テストは `vp test` で書き、既存の `node --test` は段階的に移行する。仕様に照らしたテストはロジックが重いパッケージに限り TanStack Oracles を試してよいが、標準にはしない。
-- 本番デプロイは CI だけで行い、ローカルでは行わない。`wrangler` を直接呼ばず、アプリ配下の `ship` タスクに閉じ込める。`ship` は `GITHUB_ACTIONS=true` と対象のトークン（`CLOUDFLARE_API_TOKEN` など）がなければ終了するガードを付ける。Cloudflare Vite plugin v2 が安定したら、中身を `cf deploy --prebuilt` へ切り替える。詳細は `deploy-safety` スキルに従う。ローカル開発は `wrangler dev` ではなく `@cloudflare/vite-plugin` と `vp dev` を使う。
+- 本番デプロイは CI だけで行い、ローカルでは行わない。`wrangler` を直接呼ばず、アプリ配下の `ship` タスクに閉じ込める。`ship` を呼ぶワークフローは `workflow_dispatch` だけで起動する。`ship` は `GITHUB_ACTIONS=true` と対象のトークン（`CLOUDFLARE_API_TOKEN` など）がなければ終了するガードを付ける。Cloudflare Vite plugin v2 が安定したら、中身を `cf deploy --prebuilt` へ切り替える。詳細は `deploy-safety` スキルに従う。ローカル開発は `wrangler dev` ではなく `@cloudflare/vite-plugin` と `vp dev` を使う。
 - 実行環境は Node 26 の `>=26.13.1`、pnpm 12 の最新基準バージョン、TypeScript 7 とする。ルートの `package.json` で `engines`、`devEngines`、`type: "module"`、`scripts` を揃える。
 - git hook は `.vite-hooks/` と `vite.config.ts` の `staged` に統一する。`lefthook.yaml` と `.githooks/` は廃止する。
 - エージェント向け規約は `AGENTS.md` だけを置き、`CLAUDE.md` のシンボリックリンクは作らない。Bedrock、Vertex、Foundry 経由の Claude Code を使う環境があるリポジトリだけ例外とする。
@@ -123,6 +123,7 @@ vp remove --filter @<repo>/api zod
 - アプリ配下のタスクは `dev`、`build`、`test` と、CI 専用の `ship` に揃える。
 - script 名に `deploy`、`clean`、`setup`、`rebuild`、`tasks`、`publish`、`pack`、`install` など pnpm の組み込みコマンド名を使わない。pnpm 11.0 以上（12.6 以降も同様）は同名の script を組み込みコマンドより優先して実行するため、`pnpm --filter X deploy <dir>` が本番デプロイを起動しうる。
 - 本番用の `ship` はアプリ配下だけに置き、ルートには置かない。`GITHUB_ACTIONS=true` と対象のトークンがなければ即座に終了するガードを付ける。
+- デプロイのワークフローは `workflow_dispatch` だけで起動し、`push`、`schedule` などの自動トリガーを置かない。main への push でデプロイしない。デプロイはコードの変更やマージとは別の手動の工程にする。
 - pnpm の組み込みコマンドは `pnpm pm deploy` のように `pm` を付けて明示する。
 - ルートに `verify` タスクを定義し、整形、lint、型検査、未使用コード検査、テストを一括実行できるようにする。
 - `dev` のような常駐タスクや、ツールチェーン自身のインクリメンタルキャッシュを持つビルドタスクは `cache: false` にする。
@@ -168,6 +169,7 @@ TypeScript 以外が中心の Rust リポジトリと Swift リポジトリで�
 - デプロイ可能なアプリが `packages/` に、共有ライブラリが `apps/` に入っていないか。
 - パッケージ名が `@<repo>/<pkg>` になっているか。古い `@<org>/` が残っていないか。
 - 内部パッケージが `"private": true` と `exports` を持ち、リポジトリ内依存が `workspace:*` になっているか。
+- デプロイのワークフローが `workflow_dispatch` だけで起動しているか。
 - `deploy` など組み込みコマンド名の script がなく、`ship` がアプリ配下だけにあり、ガードが付いているか。
 - 共有設定が `@startingpoint/config` を継承し、`.fallowrc.jsonc` の配列設定で親の要素が欠けていないか。
 - ログ、エラー、環境変数に `@startingpoint/runtime` を使い、呼び出し側で再実装していないか。
