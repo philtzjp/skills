@@ -93,7 +93,7 @@ export const getDb = (env: Env) => drizzle(env.DB, { schema })
 pnpm exec wrangler d1 migrations apply <DB_NAME> --local
 ```
 
-`--remote` は CI（GitHub Actions と GitHub Environment のシークレット）だけで実行し、ローカルとエージェントは実行しない。詳細は `deploy-safety` スキルに従う。
+`--remote` は CI（GitHub Actions と GitHub Environment のシークレット）だけで実行し、ローカルでは `--local` だけを使う。詳細は `deploy-safety` スキルに従う。
 
 ロールで守れない分、レビューと実行経路の制限で担保する。アプリのコードから DDL を実行できる書き方を残さない。
 
