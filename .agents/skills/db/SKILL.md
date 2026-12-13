@@ -91,8 +91,9 @@ export const getDb = (env: Env) => drizzle(env.DB, { schema })
 
 ```sh
 pnpm exec wrangler d1 migrations apply <DB_NAME> --local
-pnpm exec wrangler d1 migrations apply <DB_NAME> --remote
 ```
+
+`--remote` は CI（GitHub Actions と GitHub Environment のシークレット）だけで実行し、ローカルでは `--local` だけを使う。詳細は `deploy-safety` スキルに従う。
 
 ロールで守れない分、レビューと実行経路の制限で担保する。アプリのコードから DDL を実行できる書き方を残さない。
 
@@ -102,7 +103,7 @@ pnpm exec wrangler d1 migrations apply <DB_NAME> --remote
 
 ```sh
 pnpm drizzle-kit generate   # スキーマ差分からマイグレーションファイルを生成する
-pnpm drizzle-kit migrate    # 生成済みのマイグレーションを適用する
+pnpm drizzle-kit migrate    # 生成済みのマイグレーションを適用する（ローカル DB のみ。本番は CI）
 ```
 
 - 生成されたマイグレーションファイルは必ず読んでからコミットする。意図しない DROP や型変換が入っていないか確認する。
