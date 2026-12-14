@@ -7377,26 +7377,7 @@ import { fileURLToPath } from "node:url";
 // src/rules.ts
 var import_yaml = __toESM(require_dist(), 1);
 import { readFileSync } from "node:fs";
-var legacy_commit_keys = {
-  merge_type: "squash_type",
-  leaf_parents: "container_directories",
-  repository_scope: "root_scope"
-};
-var normalizeConventions = (value) => {
-  const commit = value?.commit;
-  if (typeof commit !== "object" || commit === null) {
-    return value;
-  }
-  const normalized = { ...commit };
-  for (const [legacy, current] of Object.entries(legacy_commit_keys)) {
-    if (normalized[current] === void 0 && normalized[legacy] !== void 0) {
-      normalized[current] = normalized[legacy];
-    }
-    delete normalized[legacy];
-  }
-  return { ...value, commit: normalized };
-};
-var loadConventions = (path) => normalizeConventions((0, import_yaml.parse)(readFileSync(path, "utf8")));
+var loadConventions = (path) => (0, import_yaml.parse)(readFileSync(path, "utf8"));
 var emoji_pattern = new RegExp("(?![\xA9\xAE\u2122])\\p{Extended_Pictographic}", "u");
 var co_authored_by_pattern = /co-authored-by:/i;
 var closing_keyword_pattern = /\b(close[sd]?|fix(e[sd])?|resolve[sd]?)\s*:?\s+([\w.-]+\/[\w.-]+)?#\d+/i;
