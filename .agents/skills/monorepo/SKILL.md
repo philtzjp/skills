@@ -45,11 +45,11 @@ package.json              # engines、devEngines、type: module、scripts を揃
 vite.config.ts            # defineConfig(philtz({ ... })) とリポジトリ固有の上書き
 tsconfig.json             # extends "@startingpoint/config/tsconfig"
 .fallowrc.jsonc           # extends "npm:@startingpoint/config/fallow" と固有設定
-.gitignore                # 共通テンプレートから生成する
+.gitignore                # philtzjp/startingpoint の .gitignore を写す
 pnpm-workspace.yaml       # glob はリポジトリルールのカテゴリに従う。allowBuilds はリポジトリごと
 AGENTS.md                 # START.md の案内とスキル導入手順
 .vite-hooks/              # commit-msg や pre-commit の hook
-.github/workflows/ci.yml  # philtzjp/.github の Reusable Workflow を呼ぶ。actions は SHA で固定する
+.github/workflows/ci.yml  # philtzjp/startingpoint の ci.yml を写す。philtzjp/.github の Reusable Workflow を SHA で固定して呼ぶ
 apps/<name>/              # デプロイ可能なアプリ。タスクは dev、build、test と CI 専用の ship に揃える
 packages/<name>/          # リポジトリ内の共有ライブラリ
 ```
