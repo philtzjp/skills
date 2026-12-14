@@ -6,15 +6,15 @@
 commit:
     types: [feat, fix, perf, refactor, docs, style, test, chore, ci, build]
     # main に入るコミットだけに使う type。bot が squash で作るコミットと、移行前の merge commit に使う
-    merge_type: merge
+    squash_type: merge
     # type(scope): 説明 の形にする。scope は必須
     scope: required
     # scope は変更したトップレベルのディレクトリ名にする。隠しディレクトリはドットを含める。
     # 下の親ディレクトリの中を変えたときは、その下のディレクトリ名にする。
     # 複数のディレクトリやリポジトリ直下のファイルにまたがるときは repo にする
     scope_from_paths: true
-    leaf_parents: [apps, stacks, packages]
-    repository_scope: repo
+    container_directories: [apps, stacks, packages]
+    root_scope: repo
     # 説明は日本語で書く
     require_japanese: true
     # true なら 1 行だけにし、本文を書かない
