@@ -207,7 +207,7 @@ gh pr create --body-file <file>
 - 本文は署名の行から始め、見出しを背景、作業範囲の順に書く。必要なら最後に関連 Issue を足す。
 - 対象 Issue を自然言語で参照する。本文の背景に `#<issue-number>` を書く。
 - `Closes #N` などの自動クローズのキーワードを使わない。Issue はマージ後に手で閉じる。
-- philtz-organizer-bot が PR を開いたとき、編集したとき、push したときに書式を検査し、`organizer-bot/conventions` のステータスを付ける。違反があれば内容をコメントにまとめるので、直す。
+- philtz-organizer-bot が PR を開いたとき、編集したとき、push したときに書式を検査し、`conventions` のステータスを付ける。違反があれば内容をコメントにまとめるので、直す。
 - 作成前にローカルブランチを upstream へ push する。
 - Draft で早めに作り、実装完了後に Ready for review へ切り替える。
 - レビュー、CI、必要な検証を迂回してマージしない。
@@ -222,7 +222,7 @@ git status --short --branch
 - ローカルブランチが upstream に対して ahead / behind / diverged していないこと。
 - PR ブランチがベースブランチに対して behind していないこと。
 - PR が mergeable で、コンフリクトがなく、必須の CI、レビュー、チェックが通っていること。
-- `organizer-bot/conventions` のステータスが成功していること。
+- `conventions` のステータスが成功していること。
 
 対処。
 
