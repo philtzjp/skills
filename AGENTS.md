@@ -10,6 +10,8 @@
 DISABLE_TELEMETRY=1 vp dlx skills add philtzjp/skills -a claude-code -a codex -a cursor -s github -s japanese -s monorepo -s conventions -y
 ```
 
+commit-msg hook は、clone したあとにリポジトリの直下で `vp config` を一度実行して有効にします。
+
 ## コメント
 
 コードそのものを、唯一の正本の仕様とします。メモや説明のコメントを書きません。仕様を別の Markdown ドキュメントに複製して増やしません。

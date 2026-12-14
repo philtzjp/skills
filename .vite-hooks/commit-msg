@@ -1,0 +1,8 @@
+CLI=.agents/skills/conventions/cli.mjs
+
+if [ ! -f "$CLI" ]; then
+    echo "書式の検査器がありません。リポジトリの直下で AGENTS.md のコマンドを実行し、conventions スキルを入れてください"
+    exit 1
+fi
+
+vpx "$CLI" commit-msg "$1"
