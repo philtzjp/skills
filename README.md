@@ -34,7 +34,7 @@ https://raw.githubusercontent.com/philtzjp/startingpoint/main/START.md を curl 
 2. Or install the default skills manually from the root of your repository.
 
 ```sh
-DISABLE_TELEMETRY=1 pnpm dlx skills add philtzjp/skills -a claude-code -a codex -a cursor -s github -s japanese -s turborepo -y
+DISABLE_TELEMETRY=1 pnpm dlx skills add philtzjp/skills -a claude-code -a codex -a cursor -s github -s japanese -s monorepo -y
 ```
 
 3. List all available skills from upstream whenever you need a task-specific skill.
@@ -77,7 +77,7 @@ Skills are plain Markdown files under `.agents/skills/<name>/SKILL.md`. `.claude
 | --- | --- |
 | `github` | Git and GitHub workflow |
 | `japanese` | Japanese writing and proofreading |
-| `turborepo` | Vite+ and pnpm workspace structure and conventions (skill name kept as `turborepo` for compatibility) |
+| `monorepo` | Vite+ and pnpm workspace structure and conventions (formerly `turborepo`, kept as a compatibility stub) |
 | `conventions` | Commit message linter CLI |
 | `deploy-safety` | Deploy safety: CI-only `workflow_dispatch` deploys, no `deploy` script name, guarded `ship`, `pnpm pm deploy` |
 | `db` | Neon, Cloudflare D1, and Drizzle ORM |
@@ -139,7 +139,7 @@ https://raw.githubusercontent.com/philtzjp/startingpoint/main/START.md を curl 
 2. 手動で既定のスキルを導入する場合は、リポジトリの直下で次のコマンドを実行します。
 
 ```sh
-DISABLE_TELEMETRY=1 pnpm dlx skills add philtzjp/skills -a claude-code -a codex -a cursor -s github -s japanese -s turborepo -y
+DISABLE_TELEMETRY=1 pnpm dlx skills add philtzjp/skills -a claude-code -a codex -a cursor -s github -s japanese -s monorepo -y
 ```
 
 3. 作業に応じたスキルを追加したいときは、次のコマンドで上流のスキル一覧を確認できます。
@@ -182,7 +182,7 @@ DISABLE_TELEMETRY=1 pnpm dlx skills add philtzjp/skills --list
 | --- | --- |
 | `github` | Git と GitHub の運用規約 |
 | `japanese` | 日本語の文章作成と校正 |
-| `turborepo` | Vite+ と pnpm ワークスペースの構成と運用。互換性のためスキル名は `turborepo` を維持 |
+| `monorepo` | Vite+ と pnpm ワークスペースの構成と運用。旧名 `turborepo` は導入互換のため薄いスキルで残す |
 | `conventions` | コミットメッセージ書式の検査器 |
 | `deploy-safety` | デプロイ安全方針。デプロイは CI の `workflow_dispatch` だけ、`deploy` script 名の禁止、ガード付き `ship`、`pnpm pm deploy` |
 | `db` | Neon、Cloudflare D1、Drizzle ORM |

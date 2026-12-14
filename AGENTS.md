@@ -15,9 +15,10 @@
 | --- | --- |
 | `github` | Issue 起票・ブランチ作成・コミット・プッシュ・PR 作成・マージ・リベースなど Git / GitHub 操作時 |
 | `japanese` | 日本語での応答・文章作成・編集・校正、コミットメッセージ・PR 説明・ドキュメント・UI 文言を書く時 |
-| `turborepo` | 新規パッケージ追加・`vite.config.ts` や `pnpm-workspace.yaml`、`tsconfig.json`、`.fallowrc.jsonc` の編集・`apps/` や `packages/` の構成変更時。Vite+ と pnpm ワークスペースの方針を定義し、互換性のためスキル名は `turborepo` を維持 |
+| `monorepo` | 新規パッケージ追加・`vite.config.ts` や `pnpm-workspace.yaml`、`tsconfig.json`、`.fallowrc.jsonc` の編集・`apps/` や `packages/` の構成変更時。Vite+ と pnpm ワークスペースの方針を定義し、構成の規則は `@startingpoint/config` のリポジトリルールを参照する |
+| `turborepo` | `monorepo` の旧名。既存リポジトリの導入互換のためだけに残す |
 | `conventions` | git の commit-msg hook から呼ぶ書式の検査器。hook が検査器がないと止めた時、検査の結果を確かめる時。中身は philtz-organizer-bot が philtzjp/organizer-bot の検査器と philtzjp/.github の `conventions.yml` から写すので、直接編集しない |
-| `deploy-safety` | デプロイ、リリース、wrangler、`--remote`、`secret put`、本番 DB 操作、package.json の scripts 追加、CI ワークフローの作成・変更時。デプロイは CI の `workflow_dispatch` だけ、script 名 `deploy` の禁止、`ship` と実行ガード、`pnpm pm deploy`、確認の方針を定義 |
+| `deploy-safety` | デプロイ、リリース、wrangler、`--remote`、`secret put`、本番 DB 操作、package.json の scripts 追加、CI ワークフローの作成・変更時。リリースは手動の `workflow_dispatch` だけ、組み込みコマンド名 script の禁止、`ship` と実行ガード、`pnpm pm deploy`、確認の方針を定義 |
 | `db` | データベースの選定・スキーマ定義・接続設定・マイグレーション・既存レコードの一括変換時 |
 | `hono` | Hono による HTTP API（OpenAPI スキーマ、エラー形式、ルーティング、認証方式、ヘルスチェック等）の設計・実装・変更時 |
 | `errorpage` | エラー応答（404 / 410 / 301 の使い分け、soft 404 の回避、HTML / Markdown / problem+json の出し分け、エラーページ）の設計・実装時 |
@@ -69,6 +70,10 @@ GitHub Issue 本体・Issue コメント・PR 本文・PR コメントを書く 
 | OpenAI GPT-5.2-Codex | `✳︎ OpenAI GPT-5.2-Codex` |
 | Google Gemini 4 Neon | `✳︎ Google Gemini 4 Neon` |
 | SpaceXSI Composer 2.5 | `✳︎ SpaceXSI Composer 2.5` |
+
+# 名前の付け方
+
+ツール、設定、ファイル、script、タスク、ワークフロー、ラベル、環境、キー、見出しの名前は、業界やエコシステムで定着した平易な語か、ツールが要求する名前にする。社内だけの造語、比喩的な名前、ブランドめいた名前を作らない。たとえば `repo-shape` ではなく `repository` とする。定着した語がなければ、もっとも文字どおりの説明的な語を選ぶ。プロダクトや会社の名前には当てはまらず、`naming` スキルに従う。
 
 # 自律
 
