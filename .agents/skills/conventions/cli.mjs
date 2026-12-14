@@ -7377,7 +7377,26 @@ import { fileURLToPath } from "node:url";
 // src/rules.ts
 var import_yaml = __toESM(require_dist(), 1);
 import { readFileSync } from "node:fs";
-var loadConventions = (path) => (0, import_yaml.parse)(readFileSync(path, "utf8"));
+var legacy_commit_keys = {
+  merge_type: "squash_type",
+  leaf_parents: "container_directories",
+  repository_scope: "root_scope"
+};
+var normalizeConventions = (value) => {
+  const commit = value?.commit;
+  if (typeof commit !== "object" || commit === null) {
+    return value;
+  }
+  const normalized = { ...commit };
+  for (const [legacy, current] of Object.entries(legacy_commit_keys)) {
+    if (normalized[current] === void 0 && normalized[legacy] !== void 0) {
+      normalized[current] = normalized[legacy];
+    }
+    delete normalized[legacy];
+  }
+  return { ...value, commit: normalized };
+};
+var loadConventions = (path) => normalizeConventions((0, import_yaml.parse)(readFileSync(path, "utf8")));
 var emoji_pattern = new RegExp("(?![\xA9\xAE\u2122])\\p{Extended_Pictographic}", "u");
 var co_authored_by_pattern = /co-authored-by:/i;
 var closing_keyword_pattern = /\b(close[sd]?|fix(e[sd])?|resolve[sd]?)\s*:?\s+([\w.-]+\/[\w.-]+)?#\d+/i;
@@ -7394,7 +7413,7 @@ var scopeOfPath = (conventions2, path) => {
     return "";
   }
   const [top, leaf] = segments;
-  if (top !== void 0 && conventions2.commit.leaf_parents.includes(top)) {
+  if (top !== void 0 && conventions2.commit.container_directories.includes(top)) {
     return segments.length > 2 && leaf !== void 0 ? leaf : "";
   }
   return top ?? "";
@@ -7402,7 +7421,7 @@ var scopeOfPath = (conventions2, path) => {
 var allowedScope = (conventions2, paths) => {
   const scopes = new Set(paths.map((path) => scopeOfPath(conventions2, path)));
   const [only] = scopes;
-  return scopes.size === 1 && only !== void 0 && only !== "" ? only : conventions2.commit.repository_scope;
+  return scopes.size === 1 && only !== void 0 && only !== "" ? only : conventions2.commit.root_scope;
 };
 var checkSubject = (conventions2, subject, is_merge, changed_paths) => {
   const rules = conventions2.commit;
@@ -7415,11 +7434,11 @@ var checkSubject = (conventions2, subject, is_merge, changed_paths) => {
     return [...errors, `\u300Ctype(scope): \u8AAC\u660E\u300D\u306E\u5F62\u306B\u3059\u308B: ${subject}`];
   }
   const [, type = "", scope_part, scope, description = ""] = match;
-  if (is_merge && type !== rules.merge_type) {
-    errors.push(`main \u306B\u5165\u308B\u30B3\u30DF\u30C3\u30C8\u306E type \u306F ${rules.merge_type} \u306B\u3059\u308B`);
+  if (is_merge && type !== rules.squash_type) {
+    errors.push(`main \u306B\u5165\u308B\u30B3\u30DF\u30C3\u30C8\u306E type \u306F ${rules.squash_type} \u306B\u3059\u308B`);
   }
-  if (!is_merge && type === rules.merge_type) {
-    errors.push(`${rules.merge_type} \u306F main \u306B\u5165\u308B\u30B3\u30DF\u30C3\u30C8\u3060\u3051\u306B\u4F7F\u3046`);
+  if (!is_merge && type === rules.squash_type) {
+    errors.push(`${rules.squash_type} \u306F main \u306B\u5165\u308B\u30B3\u30DF\u30C3\u30C8\u3060\u3051\u306B\u4F7F\u3046`);
   }
   if (!is_merge && !rules.types.includes(type)) {
     errors.push(`type \u306F ${rules.types.join(" / ")} \u306E\u3069\u308C\u304B\u306B\u3059\u308B: ${type}`);
