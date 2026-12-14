@@ -97,6 +97,7 @@ comments:
     # 書き手のログインに当てる正規表現。人のアカウントを入れない。bot 自身と、署名を付けられない外部の bot は入れない
     agent_authors:
         - "^(?:claude|cursor|copilot-swe-agent|codex|devin-ai-integration)\\[bot\\]$"
+        - "^philtz-automation-bot\\[bot\\]$"
     signature:
         prefix: ✳︎
         pattern: "^✳︎ (?:\\S+ \\S.*|[a-z0-9-]+-bot)$"
