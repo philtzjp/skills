@@ -86,7 +86,11 @@ packages/<name>/          # リポジトリ内の共有ライブラリ
 
 `vite.config.ts` の preset、共有 `tsconfig`、共有 `fallow` 設定を提供する。各リポジトリに `packages/tsconfig/` を複製しない。
 
-- `vite.config.ts` は `defineConfig(philtz({ ... }))` を土台にし、リポジトリ固有の設定だけを上書きする。
+- `vite.config.ts` は `@startingpoint/config` の `defineConfig({ ... })` を土台にし、リポジトリ固有の設定だけを上書きする。`philtz()` は非推奨の別名。
+- 整形の設定は `defineConfig()` の既定（2 スペース、セミコロンあり、ダブルクォート、幅 100）に固定する。`fmt` には `ignorePatterns` だけを書ける。ほかの項目を書くと `defineConfig()` が止まる。
+- 相対の import には `./user.ts` のように読み込むファイルの拡張子を書く。共有 tsconfig は `moduleResolution: bundler`、`allowImportingTsExtensions`、`noEmit` で、Node は `.ts` を型を外してそのまま動かし、Vite と Nuxt 4 も `.ts` を解決する。`.js` に書き換えるのは tsc で出力するとき（pulumi）だけで、拡張子を省くと Node の ESM で読めない。`startingpoint/import-extension` が直す。
+- 型だけの import は `import type { User } from "./user.ts"` の文に分け、`import { type User }` と混ぜない。`typescript/consistent-type-imports` と `import/consistent-type-specifier-style` が直す。
+- 変数と定数は snake_case、関数は camelCase、型は PascalCase にする。既存のコードは書き換えず、新しく書く行のローカル変数から snake_case にする。`startingpoint/snake-case-locals` は、手元では origin の既定のブランチ、CI では `GITHUB_BASE_REF` のブランチと比べて、足した行と新しいファイルで、前からなかった名前だけを止める。Reusable CI は浅い clone で比べる先がないので見ず、commit の前の `vp staged` で効く。関数を入れる変数、export する変数、分割代入は見ない。
 - `tsconfig.json` は `"@startingpoint/config/tsconfig"` を継承する。
 - `.fallowrc.jsonc` は `"npm:@startingpoint/config/fallow"` を継承する。`fallow` の `extends` はオブジェクトをディープマージするが、配列は子設定で親を丸ごと置換する。固有の `ignoreDependencies`、`ignorePatterns`、`framework` を書くときは、親の要素が失われないように明示的に含める。
 
@@ -181,7 +185,8 @@ TypeScript 以外が中心の Rust リポジトリと Swift リポジトリで�
 - ログ、エラー、環境変数に `@startingpoint/runtime` を使い、呼び出し側で再実装していないか。
 - `.vite-hooks/` と `vite.config.ts` の `staged` に統一されているか。
 - `AGENTS.md` 単独運用になっており、`CLAUDE.md` がないか。private のリポジトリに README がないか。
-- ファイル名が kebab-case か、依存が完全固定か。
+- ファイル名が kebab-case か、依存が完全固定か。共有の依存が `@startingpoint/config` の spec の版か。
+- `fmt` に `ignorePatterns` のほかを書いていないか。相対の import に拡張子があり、型だけの import が `import type` の文か。新しく書いたローカル変数が snake_case か。
 - 構成の検査がリポジトリルールで通っているか。
 - Rust のビルドタスクと Swift の `xcodebuild` タスクが `cache: false` になっているか。
 - `pulumi` の `stacks/` と TypeScript 6、Vue と Nuxt の `nuxt typecheck` 併用といった例外を壊していないか。
