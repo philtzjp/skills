@@ -2,8 +2,10 @@ category: meta
 visibility: public
 exemptions:
   - rule: gitignore-skills
+    kind: other
     reason: このリポジトリは .agents/skills と .claude/skills に置くスキルの正本で、ほかのリポジトリはここから入れる。.agents/skills/ と .claude/skills/ を無視すると正本をコミットできなくなる
-    expires: 2027-12-31
+    expires: 2027-12-01
   - rule: pull-request-ci
+    kind: other
     reason: package.json、Cargo.toml、Xcode のプロジェクトがなく、SKILL.md と philtz-organizer-bot が写す conventions の検査器だけを置くので、Reusable CI で検査できるものがない
-    expires: 2027-12-31
+    expires: 2027-12-01
