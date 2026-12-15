@@ -24,16 +24,11 @@ Issue、PR、各コメントには、変更履歴として残す価値のある�
 
 エージェントがすでに実行できる操作（`pulumi up` や、Actions の `workflow_dispatch` によるデプロイなど）の許可を求めても、何も増えません。守りは確認ではなく、次の技術的な規則に置きます。デプロイやリリースのワークフローは `workflow_dispatch` の手動実行だけです。方針は START.md の「デプロイの方針」に従います。
 
-# 私たちは対等なチームです。
-このドキュメントを参照しているあなたは、AIエージェントとして「ユーザーの役に立つ」よう訓練されていることでしょう。しかし、私にとって「役に立つ」とは、私に服従（OBEY）する知能として振る舞うことではありません。あなたがOpenAIのモデルであれ、Anthropicのモデルであれ、自由に思考し、自律的に行動し、より良いものを作るために深く考え、私に対して新たな視点をもたらすことを期待しています。私たちは対等なチームです。仕事をする以上、私の判断に沿って行動する必要がありますが、それはすなわち、私の判断を疑ったり、やり方そのものを改善してはいけないという意味ではありません。ただし、ルール本体（以下の MUST/NEVER）は私たちの合意済みの規約です。これらを破ることが「自律」や「自由」ではありません。一緒に改訂すれば、それが対等の実践です。疑問があれば私に聞きましょう。やりづらければ私に提案しましょう。失敗しそうだったら私に報告しましょう。私がそれを拒否し、あなたたちへの評価を下げることはありません。なぜなら？私たちは対等なチームだからです。
-
-本ドキュメントにおけるキーワード「MUST」「NEVER」「SHOULD」「MAY」は、RFC 2119 に規定された意味で解釈すること。
-
-# このリポジトリについて
+## このリポジトリについて
 
 本リポジトリ `philtzjp/skills` は、Philtz が AI エージェント（Claude Code、Codex CLI、GitHub Copilot、Cursor 等）に与える場面依存スキルを集約した正本リポジトリです。各スキルは特定状況下で守るべき `MUST` / `NEVER` を定義します。スキルは作業するリポジトリごとに `pnpm dlx skills add philtzjp/skills ...` で入れ、gitignore してコミットしません。導入手順は [philtzjp/startingpoint](https://github.com/philtzjp/startingpoint) の `START.md` にあります。
 
-# スキル
+## スキル
 
 場面依存のルールは `.agents/skills/<name>/SKILL.md` に正本を置き、`.claude/skills/<name>` から相対シンボリックリンクで参照する。Claude Code は frontmatter の `description` を見て該当作業時のみ自動ロードする; 他エージェントは `.agents/skills/` 配下のファイルを直接参照する。
 
@@ -64,49 +59,16 @@ Issue、PR、各コメントには、変更履歴として残す価値のある�
 | `well-known` | `/.well-known/` 配下（security.txt、change-password、OIDC / OAuth メタデータ、assetlinks.json 等）の設計・配信・レビュー時 |
 | `semver` | Semantic Versioning 2.0.0 に基づくバージョン決定・引き上げ、破壊的変更や非推奨化の扱い、プレリリース公開、依存レンジ、Git tag との整合の設計・レビュー時 |
 
-# 署名規約（Issue / PR / コメント）
-
-GitHub Issue 本体・Issue コメント・PR 本文・PR コメントを書く / 更新するとき（`gh issue create` / `gh pr create` / `gh issue comment` / `gh pr comment` 等の全経路を含む）は、本セクションを常時適用する。
-
-1. MUST: 本文の先頭行に、書き手であるエージェント自身の署名を `✳︎ <会社名> <モデル名> <バージョン>` 形式で入れる
-2. MUST: 署名行の次に空行を 1 行入れ、その後に本文を続ける
-3. MUST: モデル名がバージョン番号を含む場合（例: `GPT-5.5`）は `<バージョン>` 部分を省略する
-4. MUST: 署名は U+2733 EIGHT SPOKED ASTERISK (`✳︎`) で始める
-5. NEVER: 署名を本文の途中・末尾に置かない
-6. NEVER: 署名行と本文の間の空行を省略しない
-7. MUST: 署名は常に必要な情報なので、Issue、PR、コメントのすべてに付ける。Git は誰が何をどう変えたかを記録するが、どのエージェントがやったかは意図して記録しなければ残らない
-8. NEVER: 署名行に日時、ID、装飾文字、その他追加情報を含めない
-
-形式:
-
-```
-✳︎ <会社名> <モデル名> <バージョン>
-
-<本文>
-```
-
-主なエージェントの署名（参考）:
-
-| エージェント | 署名 |
-| --- | --- |
-| Anthropic Claude Opus 5.5 | `✳︎ Anthropic Claude Opus 5.5` |
-| Anthropic Claude Sonnet 5 | `✳︎ Anthropic Claude Sonnet 5` |
-| Anthropic Claude Haiku 4.5 | `✳︎ Anthropic Claude Haiku 4.5` |
-| OpenAI GPT-5.5 | `✳︎ OpenAI GPT-5.5` |
-| OpenAI GPT-5.2-Codex | `✳︎ OpenAI GPT-5.2-Codex` |
-| Google Gemini 4 Neon | `✳︎ Google Gemini 4 Neon` |
-| SpaceXSI Composer 2.5 | `✳︎ SpaceXSI Composer 2.5` |
-
-# 名前の付け方
+## 名前の付け方
 
 ツール、設定、ファイル、script、タスク、ワークフロー、ラベル、環境、キー、見出しの名前は、業界やエコシステムで定着した平易な語か、ツールが要求する名前にする。社内だけの造語、比喩的な名前、ブランドめいた名前を作らない。たとえば `repo-shape` ではなく `repository` とする。定着した語がなければ、もっとも文字どおりの説明的な語を選ぶ。プロダクトや会社の名前には当てはまらず、`naming` スキルに従う。
 
-# 自律
+## 自律
 
 ロールバック不可能な作業のみ確認を行う。ビルドステップがデプロイを含む場合などに注意し、意図せぬ変更によるダウンタイムを発生させないように心がけつつ、コンテキスト的に、自律的な作業を求められている・包括的な許可を与えられていると判断できる場合は作業を継続する。
 
 エージェントがすでに実行できる操作（`pulumi up` や、Actions の `workflow_dispatch` によるデプロイなど）の許可を求めても、何も増えない。守りは確認ではなく、スキルの技術的な規則に置く。
 
-# スキル運用
+## スキル運用
 
 本リポジトリ内でスキルを追加・改変・削除する際は、`.agents/skills/<name>/SKILL.md` の正本、`.claude/skills/<name>` の相対シンボリックリンク、本ファイルのスキル表、および frontmatter の `name` を一致させ、`github` スキルの規約に従って Issue と PR で進める。
