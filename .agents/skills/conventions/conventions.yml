@@ -99,7 +99,7 @@ comments:
         - "^philtz-automation-bot\\[bot\\]$"
     signature:
         prefix: ✳︎
-        pattern: "^✳︎ (?:\\S+ \\S.*|[a-z0-9-]+-bot)$"
+        pattern: "^✳︎ (?:[a-z0-9-]+-bot|Anthropic Claude [A-Za-z][A-Za-z0-9-]* \\d+(?:\\.\\d+)*|Google Gemini \\d+(?:\\.\\d+)* [A-Za-z][A-Za-z0-9-]*(?: [A-Za-z0-9-]+)*|OpenAI GPT[- ]\\d+(?:\\.\\d+)* [A-Za-z][A-Za-z0-9-]*(?: [A-Za-z0-9-]+)*|(?!\\S+ (?:Claude|Gemini|GPT)(?:$|[- ]))\\S+ \\S.*)$"
         example: ✳︎ Anthropic Claude Opus 5.5
         # delete は違反したコメントを消す。log は Worker のログに残すだけにする。規約が誤って多く消すときは log にする
         action: delete
@@ -128,7 +128,7 @@ issue:
     # bot が書くものは ✳︎ <bot の名前> にする。bot の名前は -bot で終わる
     signature:
         required: true
-        pattern: "^✳︎ (?:\\S+ \\S.*|[a-z0-9-]+-bot)$"
+        pattern: "^✳︎ (?:[a-z0-9-]+-bot|Anthropic Claude [A-Za-z][A-Za-z0-9-]* \\d+(?:\\.\\d+)*|Google Gemini \\d+(?:\\.\\d+)* [A-Za-z][A-Za-z0-9-]*(?: [A-Za-z0-9-]+)*|OpenAI GPT[- ]\\d+(?:\\.\\d+)* [A-Za-z][A-Za-z0-9-]*(?: [A-Za-z0-9-]+)*|(?!\\S+ (?:Claude|Gemini|GPT)(?:$|[- ]))\\S+ \\S.*)$"
         example: ✳︎ Anthropic Claude Opus 5.5
     # 必須の欄。書く順もこの順にする
     sections: [背景, 作業範囲, 受け入れ条件]
@@ -147,7 +147,7 @@ pull_request:
     title_like_commit: true
     signature:
         required: true
-        pattern: "^✳︎ (?:\\S+ \\S.*|[a-z0-9-]+-bot)$"
+        pattern: "^✳︎ (?:[a-z0-9-]+-bot|Anthropic Claude [A-Za-z][A-Za-z0-9-]* \\d+(?:\\.\\d+)*|Google Gemini \\d+(?:\\.\\d+)* [A-Za-z][A-Za-z0-9-]*(?: [A-Za-z0-9-]+)*|OpenAI GPT[- ]\\d+(?:\\.\\d+)* [A-Za-z][A-Za-z0-9-]*(?: [A-Za-z0-9-]+)*|(?!\\S+ (?:Claude|Gemini|GPT)(?:$|[- ]))\\S+ \\S.*)$"
         example: ✳︎ Anthropic Claude Opus 5.5
     sections: [背景, 作業範囲]
     optional_sections: [関連 Issue]
