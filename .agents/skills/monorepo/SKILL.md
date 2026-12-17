@@ -42,7 +42,7 @@ TypeScript リポジトリの標準構成は次のとおりとする。
 
 ```text
 package.json              # engines、devEngines、type: module、scripts を揃える
-vite.config.ts            # defineConfig(philtz({ ... })) とリポジトリ固有の上書き
+vite.config.ts            # defineConfig({ ... }) とリポジトリ固有の上書き
 tsconfig.json             # extends "@startingpoint/config/tsconfig"
 .fallowrc.jsonc           # extends "npm:@startingpoint/config/fallow" と固有設定
 .gitignore                # philtzjp/startingpoint の .gitignore を写す
@@ -96,13 +96,18 @@ packages/<name>/          # リポジトリ内の共有ライブラリ
 
 ### `@startingpoint/runtime`
 
-`./log`、`./error`、`./env` をサブパス export で 1 パッケージに統合し、内部を相対 import で完結させている。監視ベンダーの SDK に依存しない純粋な TypeScript パッケージであり、外部送信の環境変数がなければ標準出力だけで動く。
+`./log`、`./error`、`./env`、および任意の `./sentry` サブパス export を 1 パッケージに統合している。本体（`./log`、`./error`、`./env`）は監視ベンダーの SDK に依存しない純粋な TypeScript パッケージであり、`@sentry/cloudflare` は `./sentry` 向けの optional `peerDependencies` とする。
 
 - ログ、エラー、環境変数の処理は `@startingpoint/runtime` を使い、各リポジトリや呼び出し側で再実装しない。
 - リポジトリ固有の責務である `db` や `prompt` などは `packages/<name>/` に切り出す。
 - ログは OpenTelemetry の規約に合う JSON 1 行で出力し、`env` が秘密として宣言した値そのものを伏せる。
-- エラーは `AppError` で `code`、`status`、`cause` の連鎖、`context` を保持し、処理の入口で 1 回だけ構造化ログへ書く。HTTP の応答は RFC 9457 に従い、`instance` に `request.id` を入れる。
-- Workers では `@sentry/cloudflare` を入れず、Cloudflare 公式の Observability と OTLP Destination を使って Sentry へ送る。Destination 名はデプロイ時に環境変数から注入し、コミットする `wrangler.jsonc` に組織固有の値を書かない。Fly と Node は OTLP で送り、ブラウザ側の Nuxt だけ `@sentry/nuxt` を使う。
+- エラーは `AppError` で `code`、`status`、`cause` の連鎖、`context` を保持し、`serializeError` とエラー文字列化で ORM 例外末尾の `\nparams:[\s\S]*$` を除去して Workers Logs と Sentry の双方から束縛値を省く。HTTP の応答は RFC 9457 に従い、`instance` に `request.id` を入れる。
+- Workers とブラウザの監視基盤は Sentry を正本とする。Cloudflare の Workers tracing や OTLP `ObservabilityDestination` は二重課金とトレース分裂を防ぐため使わず、Workers Logs のみ有効のまま残す。`exceededCpu`、`exceededMemory`、`canceled` による isolate 強制終了の死角だけは Cloudflare の通知監視で補完する。
+- Cloudflare Workers の監視配線は `@startingpoint/runtime/sentry`（`wrapWorker`、`wrapDurableObject`、`honoSentryErrorHandler`、`honoSentryMiddleware`、`defer`、`wrapQueueConsumer`、`wrapMcpServer`、`captureFailure`、`countMetric`、`withAiSpan`、`createHealthHandler`）を使い、各アプリ側の記述を 10 行から 20 行に抑える。自前の正規表現による `beforeSend` 系フックや `addLogSink` ブリッジ、envelope 解析モックテストは作らない。
+- `SENTRY_DSN` は環境変数の任意項目とし、未設定または空文字のときは `withSentry` と `instrumentDurableObjectWithSentry` を一切通さない。`dataCollection` は `ExhaustiveDataCollection` で既定全閉鎖とし、リリース識別子は wrangler の `version_metadata`（`CF_VERSION_METADATA`）から自動取得させる。ログ連携は `@sentry/cloudflare` v11 の `consoleLoggingIntegration` に任せる。
+- 生の `ctx.waitUntil` は使わず `defer(ctx, operation, promise)` に統一する。`scheduled` は処理を `await` して `cronTriggersIntegration` で成否を記録し、Queue は `max_retries` 超過時に `fatal` を記録する。Hono の別インスタンスにも `app.onError(honoSentryErrorHandler())` を設定し、MCP は `wrapMcpServer` で例外と `isError: true` を捕捉する。メトリクスはスパンから導出できない業務上の件数や金額だけ送り、AI スパンは `gen_ai.chat` にモデル名・トークン数・費用だけ記録して入出力本文は送らない。
+- ブラウザと Nuxt SSR では、Session Replay を既定で無効にし、`tunnel: true` と Worker 側 `serveTunnelIntegration({ allowedDsns: [...] })` で同一オリジン送信する（`allowedDsns` 必須）。Nuxt `cloudflare-module` SSR は `server/plugins` に `@sentry/nuxt/module/plugins` の `sentryCloudflareNitroPlugin` を名前付き import で配置し、`server/tsconfig.json` で `../.nuxt/tsconfig.server.json` を継承する。別オリジン API を呼ぶ場合は `tracePropagationTargets` と API 側 CORS `allowHeaders`（`sentry-trace`、`baggage`）を揃える。本番配布物からはソースマップアップロード直後に `.map` を削除し、Sentry API 障害で緊急デプロイが詰まらないようにする。
+- Sentry のプロジェクト、サーバー側スクラバー、アラート、外形監視、Cron Monitor の設定は `philtzjp/pulumi` の `data/sentry.json` と `stacks/sentry` を唯一の正本とし、手作業で作らない。`@sentry/*` と `@opentelemetry/api` の版は `@startingpoint/config` の `spec.json` に合わせる。
 
 ## package.json の生成と依存管理
 
@@ -153,6 +158,9 @@ TypeScript 以外が中心の Rust リポジトリと Swift リポジトリで�
 - Cargo 自身のインクリメンタルビルドと二重キャッシュになるため、Rust のビルドタスクは `cache: false` にする。
 - 共有する crate は各リポジトリへコピーせず 1 か所にまとめ、Cargo 標準の git タグ依存で参照する。
 - ログは `tracing` を使い、項目名を TypeScript と揃える。
+- Rust ネイティブ製品の MELT 構成は実行形態ごとに次の 2 系統へ統一し、各アプリ側の初期化を 1 行に保つ。
+  - ホスト寄生プラグイン型（`philtzjp/plugins` など DAW 動的ライブラリ）: ホストや他プラグインとの衝突を避けるためグローバルなネイティブクラッシュハンドラを有効にせず、`philtzjp/wrac` の `wrac-log` に統一する。FFI 境界の `catch_unwind`、リアルタイム音声スレッドから分離したロックフリーリングバッファ、`session.marker` による前回異常終了検知、`tracing` レイヤー統合、WebView 側の未捕捉 JS エラー転送を標準とする。
+  - スタンドアロンアプリ型（`philtzjp/varflux` など単一プロセス + CEF）: `packages/log` に `sentry` クレートの `tracing` 連携・panic フック・セッション終了フラッシュを閉じ込め、CEF レンダラー側の JS エラー収集と配布ビルド時の dSYM（macOS）および PDB（Windows）シンボルアップロードを整備する。配布ビルドでのシンボルアップロードは `SENTRY_AUTH_TOKEN` 未設定や Sentry API 障害時にリリース自体を止めない fail-open とする。
 
 ### Swift リポジトリ
 
