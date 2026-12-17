@@ -1,6 +1,6 @@
 ---
 name: sentry
-description: Sentry を正本とする薄い MELT 監視の設計・実装・監査。Cloudflare Workers・ブラウザ・Nuxt SSR（@startingpoint/runtime/sentry）と Rust ネイティブ製品（ホスト寄生プラグインの wrac-log、スタンドアロンと子プロセス CEF の packages/log）の双方を対象とし、fail-open、DSN 未設定時の素通し、PII と ORM params: の秘匿、低サンプリング既定値と環境変数上書き、構造化ログの WARN/ERROR 限定、例外や panic にならない致命的業務エラーと再試行断念の ERROR 昇格、ガード Drop による終了時フラッシュ、子プロセス stderr の親プロセスへの伝播、dSYM・PDB・ソースマップ配布を定める。Sentry SDK の導入、監視配線、エラー通知、ロギング、トレース、デプロイ時のシンボルやソースマップ送信を実装・変更・レビューするときに使う。
+description: "Sentry を正本とする薄い MELT 監視の設計・実装・監査。Cloudflare Workers・ブラウザ・Nuxt SSR と Rust ネイティブ製品の双方を対象とし、fail-open、DSN 未設定時の素通し、PII と ORM params 束縛値の秘匿、低サンプリング既定値と環境変数上書き、構造化ログの WARN と ERROR 限定、例外や panic にならない致命的業務エラーと再試行断念の ERROR 昇格、ガード Drop による終了時フラッシュ、子プロセス stderr の親プロセスへの伝播、dSYM・PDB・ソースマップ配布を定める。Sentry SDK の導入、監視配線、エラー通知、ロギング、トレース、デプロイ時のシンボルやソースマップ送信を実装・変更・レビューするときに使う。"
 ---
 
 # sentry
