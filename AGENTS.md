@@ -40,6 +40,7 @@ Issue、PR、各コメントには、変更履歴として残す価値のある�
 | `turborepo` | `monorepo` の旧名。既存リポジトリの導入互換のためだけに残す |
 | `conventions` | git の commit-msg hook から呼ぶ書式の検査器。hook が検査器がないと止めた時、検査の結果を確かめる時。中身は philtz-organizer-bot が philtzjp/organizer-bot の検査器と philtzjp/.github の `conventions.yml` から写すので、直接編集しない |
 | `deploy-safety` | デプロイ、リリース、wrangler、`--remote`、`secret put`、本番 DB 操作、package.json の scripts 追加、CI ワークフローの作成・変更時。リリースは手動の `workflow_dispatch` だけ、組み込みコマンド名 script の禁止、`ship` と実行ガード、`pnpm pm deploy`、確認の方針を定義 |
+| `sentry` | Sentry SDK の導入・監視配線・エラー通知・ロギング・トレース・シンボルやソースマップ送信の実装・変更・レビュー時。Workers・ブラウザ・Nuxt SSR と Rust ネイティブ製品の薄い MELT 標準構成、流量制御、非例外エラーの `ERROR` 昇格、ガード `Drop` フラッシュ、子プロセス `stderr` 伝播を定義 |
 | `db` | データベースの選定・スキーマ定義・接続設定・マイグレーション・既存レコードの一括変換時 |
 | `hono` | Hono による HTTP API（OpenAPI スキーマ、エラー形式、ルーティング、認証方式、ヘルスチェック等）の設計・実装・変更時 |
 | `errorpage` | エラー応答（404 / 410 / 301 の使い分け、soft 404 の回避、HTML / Markdown / problem+json の出し分け、エラーページ）の設計・実装時 |
