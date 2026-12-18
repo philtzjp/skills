@@ -1,9 +1,9 @@
 ---
-name: json-ld
+name: jsonld
 description: 構造化データを JSON-LD で実装する。schema.org の型選択、@id と sameAs によるエンティティの同定、Organization と Article と Product と BreadcrumbList、可視 HTML との整合、リッチリザルトの適格性。構造化データ、schema.org、リッチリザルト、SEO や AIEO 向けのマークアップの追加・修正・レビューを求められたときに使う。
 ---
 
-# json-ld
+# jsonld
 
 ## 位置づけ
 

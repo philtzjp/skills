@@ -21,7 +21,7 @@ description: Vite+ と pnpm ワークスペースで Philtz のリポジトリ�
 - 整形、lint、型検査は `vp check` を使う。中身は Oxfmt、oxlint、TypeScript 7 とし、`tsc --noEmit` は使わない。
 - 未使用コード、未使用依存、重複、複雑さ、セキュリティの検査は `fallow` を使う。Knip は使わない。
 - 単体テストは `vp test` を標準とし、Vitest を使う。新規テストは `vp test` で書き、既存の `node --test` は段階的に移行する。仕様に照らしたテストはロジックが重いパッケージに限り TanStack Oracles を試してよいが、標準にはしない。
-- 本番デプロイは CI だけで行い、ローカルでは行わない。`wrangler` を直接呼ばず、アプリ配下の `deploy:production` タスクに閉じ込める。`deploy:production` を呼ぶワークフローは `workflow_dispatch` だけで起動する。`deploy:production` は `GITHUB_ACTIONS=true` と対象のトークン（`CLOUDFLARE_API_TOKEN` など）がなければ終了するガードを付ける。Cloudflare Vite plugin v2 が安定したら、中身を `cf deploy --prebuilt` へ切り替える。詳細は `deploy-safety` スキルに従う。ローカル開発は `wrangler dev` ではなく `@cloudflare/vite-plugin` と `vp dev` を使う。
+- 本番デプロイは CI だけで行い、ローカルでは行わない。`wrangler` を直接呼ばず、アプリ配下の `deploy:production` タスクに閉じ込める。`deploy:production` を呼ぶワークフローは `workflow_dispatch` だけで起動する。`deploy:production` は `GITHUB_ACTIONS=true` と対象のトークン（`CLOUDFLARE_API_TOKEN` など）がなければ終了するガードを付ける。Cloudflare Vite plugin v2 が安定したら、中身を `cf deploy --prebuilt` へ切り替える。詳細は `deploy` スキルに従う。ローカル開発は `wrangler dev` ではなく `@cloudflare/vite-plugin` と `vp dev` を使う。
 - 実行環境は Node 26 の `>=26.13.1`、pnpm 12 の最新基準バージョン、TypeScript 7 とする。ルートの `package.json` で `engines`、`devEngines`、`type: "module"`、`scripts` を揃える。
 - git hook は `.vite-hooks/` と `vite.config.ts` の `staged` に統一する。`lefthook.yaml` と `.githooks/` は廃止する。
 - エージェント向け規約は `AGENTS.md` だけを置き、`CLAUDE.md` は作らない。
@@ -137,7 +137,7 @@ vp remove --filter @<repo>/api zod
 
 タスクの依存関係とキャッシュ設定は `vite.config.ts` に書く。`turbo.json` は作らない。
 
-- script 名はリポジトリルールの許可リストに従う。許可リスト外の名前は、`.github/repository.yml` に理由を添えて宣言しない限り警告になる。pnpm の組み込みコマンド名は禁止で、詳細は `deploy-safety` スキルに従う。
+- script 名はリポジトリルールの許可リストに従う。許可リスト外の名前は、`.github/repository.yml` に理由を添えて宣言しない限り警告になる。pnpm の組み込みコマンド名は禁止で、詳細は `deploy` スキルに従う。
 - 本番用の `deploy:production` はアプリ配下だけに置き、ルートには置かない。`GITHUB_ACTIONS=true` と対象のトークンがなければ即座に終了するガードを付ける。
 - リリースのワークフローは `workflow_dispatch` だけで起動し、`push`、`schedule` などの自動トリガーを置かない。マージで自動では走らせない。
 - pnpm の組み込みコマンドは `pnpm pm deploy` のように `pm` を付けて明示する。

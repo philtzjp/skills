@@ -37,19 +37,18 @@ Issue、PR、各コメントには、変更履歴として残す価値のある�
 | `github` | Issue 起票・ブランチ作成・コミット・プッシュ・PR 作成・マージ・リベースなど Git / GitHub 操作時 |
 | `japanese` | 日本語での応答・文章作成・編集・校正、コミットメッセージ・PR 説明・ドキュメント・UI 文言を書く時 |
 | `monorepo` | 新規パッケージ追加・`vite.config.ts` や `pnpm-workspace.yaml`、`tsconfig.json`、`.fallowrc.jsonc` の編集・`apps/` や `packages/` の構成変更時。Vite+ と pnpm ワークスペースの方針を定義し、構成の規則は `@startingpoint/config` のリポジトリルールを参照する |
-| `turborepo` | `monorepo` の旧名。既存リポジトリの導入互換のためだけに残す |
 | `conventions` | git の commit-msg hook から呼ぶ書式の検査器。hook が検査器がないと止めた時、検査の結果を確かめる時。中身は philtz-organizer-bot が philtzjp/organizer-bot の検査器と philtzjp/.github の `conventions.yml` から写すので、直接編集しない |
-| `deploy-safety` | デプロイ、リリース、wrangler、`--remote`、`secret put`、本番 DB 操作、package.json の scripts 追加、CI ワークフローの作成・変更時。リリースは手動の `workflow_dispatch` だけ、組み込みコマンド名 script の禁止、`ship` と実行ガード、`pnpm pm deploy`、確認の方針を定義 |
+| `deploy` | デプロイ、リリース、wrangler、`--remote`、`secret put`、本番 DB 操作、package.json の scripts 追加、CI ワークフローの作成・変更時。リリースは手動の `workflow_dispatch` だけ、組み込みコマンド名 script の禁止、`ship` と実行ガード、`pnpm pm deploy`、確認の方針を定義 |
 | `sentry` | Sentry SDK の導入・監視配線・エラー通知・ロギング・トレース・シンボルやソースマップ送信の実装・変更・レビュー時。Workers・ブラウザ・Nuxt SSR と Rust ネイティブ製品の薄い MELT 標準構成、流量制御、非例外エラーの `ERROR` 昇格、ガード `Drop` フラッシュ、子プロセス `stderr` 伝播を定義 |
 | `db` | データベースの選定・スキーマ定義・接続設定・マイグレーション・既存レコードの一括変換時 |
 | `hono` | Hono による HTTP API（OpenAPI スキーマ、エラー形式、ルーティング、認証方式、ヘルスチェック等）の設計・実装・変更時 |
 | `errorpage` | エラー応答（404 / 410 / 301 の使い分け、soft 404 の回避、HTML / Markdown / problem+json の出し分け、エラーページ）の設計・実装時 |
 | `analytics` | アクセス解析（Google Analytics と Consent Mode、Cookie バナー、Cloudflare Web Analytics 等）の実装・変更時 |
 | `e2e` | ユーザー向け主要フロー・UI 変更・フロー成功条件変更後の E2E テスト作成・実行・デバッグ時。`SKILL.md` に Philtz の方針を置き、npm の `e2e` パッケージ同梱の API・CLI リファレンスを `references/` に写している（写したバージョンは `VERSION`、`references/` 配下は直接編集しない） |
-| `m4l-project` | Max for Live デバイス、`.maxpat` / `.amxd`、Max JS、MIDI/Audio I/O、Presentation UI、Ableton User Library インストール、リリース梱包を追加・変更する時 |
+| `maxforlive` | Max for Live デバイス、`.maxpat` / `.amxd`、Max JS、MIDI/Audio I/O、Presentation UI、Ableton User Library インストール、リリース梱包を追加・変更する時 |
 | `favicon` | サイトの favicon 一式（favicon.svg / favicon.ico / apple-touch-icon.png）やダークモード対応アイコンの設計・生成・設置時 |
 | `html` | 意味論に基づいた HTML マークアップ、ランドマーク、見出し階層、フォーム、ARIA、アクセシビリティ改善の新規作成・修正・レビュー時 |
-| `json-ld` | JSON-LD による構造化データ（schema.org、@id、sameAs、リッチリザルト）の追加・修正・レビュー時 |
+| `jsonld` | JSON-LD による構造化データ（schema.org、@id、sameAs、リッチリザルト）の追加・修正・レビュー時 |
 | `naming` | プロダクト・会社・ツール・ライブラリの命名、リブランド、命名候補の評価、機能名の決定時 |
 | `ogp` | title、meta description、Open Graph、X Cards、og:image など検索結果と共有カードの実装・修正・レビュー時 |
 | `pwa` | Web App Manifest、Service Worker のキャッシュ戦略、オフライン体験、インストール導線、通知など PWA 化の実装・修正・レビュー時 |

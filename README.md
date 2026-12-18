@@ -77,19 +77,19 @@ Skills are plain Markdown files under `.agents/skills/<name>/SKILL.md`. `.claude
 | --- | --- |
 | `github` | Git and GitHub workflow |
 | `japanese` | Japanese writing and proofreading |
-| `monorepo` | Vite+ and pnpm workspace structure and conventions (formerly `turborepo`, kept as a compatibility stub) |
+| `monorepo` | Vite+ and pnpm workspace structure and conventions |
 | `conventions` | Commit message linter CLI |
-| `deploy-safety` | Deploy safety: CI-only `workflow_dispatch` deploys, no `deploy` script name, guarded `deploy:production`, `pnpm pm deploy` |
+| `deploy` | Deploy safety: CI-only `workflow_dispatch` deploys, no `deploy` script name, guarded `deploy:production`, `pnpm pm deploy` |
 | `sentry` | Thin Sentry MELT observability for Workers, Browser, Nuxt SSR, and Rust native apps, including sampling, non-panicking error elevation, `Drop` flush, and child `stderr` propagation |
 | `db` | Neon, Cloudflare D1, and Drizzle ORM |
 | `hono` | Hono HTTP APIs and OpenAPI |
 | `errorpage` | HTTP error responses and pages |
 | `analytics` | Google Analytics and Cloudflare Web Analytics |
 | `e2e` | Philtz E2E testing policy and bundled `e2e` API/CLI reference |
-| `m4l-project` | Max for Live device authoring |
+| `maxforlive` | Max for Live device authoring |
 | `favicon` | Minimal favicon set (`favicon.svg`, `favicon.ico`, `apple-touch-icon.png`) |
 | `html` | Semantic HTML markup and accessibility |
-| `json-ld` | Structured data with JSON-LD and schema.org |
+| `jsonld` | Structured data with JSON-LD and schema.org |
 | `naming` | Product, company, tool, and library naming |
 | `ogp` | Search results, Open Graph, and X Cards metadata |
 | `pwa` | Progressive Web App manifest and Service Worker |
@@ -183,19 +183,19 @@ DISABLE_TELEMETRY=1 pnpm dlx skills add philtzjp/skills --list
 | --- | --- |
 | `github` | Git と GitHub の運用規約 |
 | `japanese` | 日本語の文章作成と校正 |
-| `monorepo` | Vite+ と pnpm ワークスペースの構成と運用。旧名 `turborepo` は導入互換のため薄いスキルで残す |
+| `monorepo` | Vite+ と pnpm ワークスペースの構成と運用 |
 | `conventions` | コミットメッセージ書式の検査器 |
-| `deploy-safety` | デプロイ安全方針。デプロイは CI の `workflow_dispatch` だけ、`deploy` script 名の禁止、ガード付き `deploy:production`、`pnpm pm deploy` |
+| `deploy` | デプロイ安全方針。デプロイは CI の `workflow_dispatch` だけ、`deploy` script 名の禁止、ガード付き `deploy:production`、`pnpm pm deploy` |
 | `sentry` | Sentry を正本とする薄い MELT 監視方針。流量制御、非例外エラーの `ERROR` 昇格、ガード `Drop` フラッシュ、子プロセス `stderr` 伝播 |
 | `db` | Neon、Cloudflare D1、Drizzle ORM |
 | `hono` | Hono による HTTP API と OpenAPI |
 | `errorpage` | HTTP エラー応答とエラーページ |
 | `analytics` | Google Analytics と Cloudflare Web Analytics |
 | `e2e` | `e2e` を使う E2E テストの方針と同梱の API・CLI リファレンス |
-| `m4l-project` | Max for Live デバイスの開発 |
+| `maxforlive` | Max for Live デバイスの開発 |
 | `favicon` | 最少構成の favicon 一式の設計と設置 |
 | `html` | 意味論に基づいた HTML マークアップとアクセシビリティ |
-| `json-ld` | JSON-LD と schema.org による構造化データ |
+| `jsonld` | JSON-LD と schema.org による構造化データ |
 | `naming` | プロダクト・会社・ツール・ライブラリの命名 |
 | `ogp` | 検索結果と共有カードのメタデータ設計 |
 | `pwa` | Web App Manifest と Service Worker による PWA 化 |
