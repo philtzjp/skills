@@ -1,9 +1,9 @@
 ---
-name: deploy-safety
+name: deploy
 description: 本番デプロイと本番データ操作の安全方針。デプロイは CI（GitHub Actions と GitHub Environment のシークレット）の `workflow_dispatch` だけで行う。確認はロールバック不可能な作業に限り、それ以外は自律的に進める。pnpm 11 以降が package.json の組み込みコマンド名（deploy・clean・setup・rebuild・tasks・publish・pack・install）の script を組み込みコマンドより優先する問題、script 名の禁止規則、アプリ配下の `deploy:production` と実行ガード、`pnpm pm deploy`、リモート DB マイグレーションの CI 限定、wrangler 設定への account_id 直書き禁止、AGENTS.md への記載、確認の方針。デプロイ、リリース、wrangler、`--remote`、`secret put`、本番 DB 操作、package.json の scripts 追加、CI ワークフローの作成や変更を行うときに使う。
 ---
 
-# deploy-safety
+# deploy
 
 ## 背景
 
