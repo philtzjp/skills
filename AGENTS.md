@@ -36,9 +36,9 @@ Issue、PR、各コメントには、変更履歴として残す価値のある�
 | --- | --- |
 | `github` | Issue 起票・ブランチ作成・コミット・プッシュ・PR 作成・マージ・リベースなど Git / GitHub 操作時 |
 | `japanese` | 日本語での応答・文章作成・編集・校正、コミットメッセージ・PR 説明・ドキュメント・UI 文言を書く時 |
-| `monorepo` | 新規パッケージ追加・`vite.config.ts` や `pnpm-workspace.yaml`、`tsconfig.json`、`.fallowrc.jsonc` の編集・`apps/` や `packages/` の構成変更時。Vite+ と pnpm ワークスペースの方針を定義し、構成の規則は `@startingpoint/config` のリポジトリルールを参照する |
+| `monorepo` | 新規パッケージ追加、`package.json` の生成と依存管理、`vite.config.ts` のタスクキャッシュ設定、Rust・Swift リポジトリの統一運用、`pulumi` や Nuxt の例外を扱う時。基本構成・リポジトリルール・`@startingpoint/*` の正本は `philtzjp/startingpoint` を参照する |
 | `conventions` | git の commit-msg hook から呼ぶ書式の検査器。hook が検査器がないと止めた時、検査の結果を確かめる時。中身は philtz-organizer-bot が philtzjp/organizer-bot の検査器と philtzjp/.github の `conventions.yml` から写すので、直接編集しない |
-| `deploy` | デプロイ、リリース、wrangler、`--remote`、`secret put`、本番 DB 操作、package.json の scripts 追加、CI ワークフローの作成・変更時。リリースは手動の `workflow_dispatch` だけ、組み込みコマンド名 script の禁止、`ship` と実行ガード、`pnpm pm deploy`、確認の方針を定義 |
+| `deploy` | デプロイ、リリース、wrangler、`--remote`、`secret put`、本番 DB や本番リソースの操作時。標準方針と実行ガードの正本は `philtzjp/startingpoint` を参照し、このスキルではロールバック不可能な操作の確認境界と `@startingpoint/config` 非導入リポジトリでの同等ガードを定義する |
 | `sentry` | Sentry SDK の導入・監視配線・エラー通知・ロギング・トレース・シンボルやソースマップ送信の実装・変更・レビュー時。Workers・ブラウザ・Nuxt SSR と Rust ネイティブ製品の薄い MELT 標準構成、流量制御、非例外エラーの `ERROR` 昇格、ガード `Drop` フラッシュ、子プロセス `stderr` 伝播を定義 |
 | `db` | データベースの選定・スキーマ定義・接続設定・マイグレーション・既存レコードの一括変換時 |
 | `hono` | Hono による HTTP API（OpenAPI スキーマ、エラー形式、ルーティング、認証方式、ヘルスチェック等）の設計・実装・変更時 |
