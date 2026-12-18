@@ -37,7 +37,6 @@ Issue、PR、各コメントには、変更履歴として残す価値のある�
 | `github` | Issue 起票・ブランチ作成・コミット・プッシュ・PR 作成・マージ・リベースなど Git / GitHub 操作時 |
 | `japanese` | 日本語での応答・文章作成・編集・校正、コミットメッセージ・PR 説明・ドキュメント・UI 文言を書く時 |
 | `monorepo` | 新規パッケージ追加・`vite.config.ts` や `pnpm-workspace.yaml`、`tsconfig.json`、`.fallowrc.jsonc` の編集・`apps/` や `packages/` の構成変更時。Vite+ と pnpm ワークスペースの方針を定義し、構成の規則は `@startingpoint/config` のリポジトリルールを参照する |
-| `turborepo` | `monorepo` の旧名。既存リポジトリの導入互換のためだけに残す |
 | `conventions` | git の commit-msg hook から呼ぶ書式の検査器。hook が検査器がないと止めた時、検査の結果を確かめる時。中身は philtz-organizer-bot が philtzjp/organizer-bot の検査器と philtzjp/.github の `conventions.yml` から写すので、直接編集しない |
 | `deploy-safety` | デプロイ、リリース、wrangler、`--remote`、`secret put`、本番 DB 操作、package.json の scripts 追加、CI ワークフローの作成・変更時。リリースは手動の `workflow_dispatch` だけ、組み込みコマンド名 script の禁止、`ship` と実行ガード、`pnpm pm deploy`、確認の方針を定義 |
 | `sentry` | Sentry SDK の導入・監視配線・エラー通知・ロギング・トレース・シンボルやソースマップ送信の実装・変更・レビュー時。Workers・ブラウザ・Nuxt SSR と Rust ネイティブ製品の薄い MELT 標準構成、流量制御、非例外エラーの `ERROR` 昇格、ガード `Drop` フラッシュ、子プロセス `stderr` 伝播を定義 |

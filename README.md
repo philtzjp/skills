@@ -77,7 +77,7 @@ Skills are plain Markdown files under `.agents/skills/<name>/SKILL.md`. `.claude
 | --- | --- |
 | `github` | Git and GitHub workflow |
 | `japanese` | Japanese writing and proofreading |
-| `monorepo` | Vite+ and pnpm workspace structure and conventions (formerly `turborepo`, kept as a compatibility stub) |
+| `monorepo` | Vite+ and pnpm workspace structure and conventions |
 | `conventions` | Commit message linter CLI |
 | `deploy-safety` | Deploy safety: CI-only `workflow_dispatch` deploys, no `deploy` script name, guarded `deploy:production`, `pnpm pm deploy` |
 | `sentry` | Thin Sentry MELT observability for Workers, Browser, Nuxt SSR, and Rust native apps, including sampling, non-panicking error elevation, `Drop` flush, and child `stderr` propagation |
@@ -183,7 +183,7 @@ DISABLE_TELEMETRY=1 pnpm dlx skills add philtzjp/skills --list
 | --- | --- |
 | `github` | Git と GitHub の運用規約 |
 | `japanese` | 日本語の文章作成と校正 |
-| `monorepo` | Vite+ と pnpm ワークスペースの構成と運用。旧名 `turborepo` は導入互換のため薄いスキルで残す |
+| `monorepo` | Vite+ と pnpm ワークスペースの構成と運用 |
 | `conventions` | コミットメッセージ書式の検査器 |
 | `deploy-safety` | デプロイ安全方針。デプロイは CI の `workflow_dispatch` だけ、`deploy` script 名の禁止、ガード付き `deploy:production`、`pnpm pm deploy` |
 | `sentry` | Sentry を正本とする薄い MELT 監視方針。流量制御、非例外エラーの `ERROR` 昇格、ガード `Drop` フラッシュ、子プロセス `stderr` 伝播 |
