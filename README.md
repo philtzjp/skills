@@ -77,9 +77,9 @@ Skills are plain Markdown files under `.agents/skills/<name>/SKILL.md`. `.claude
 | --- | --- |
 | `github` | Git and GitHub workflow |
 | `japanese` | Japanese writing and proofreading |
-| `monorepo` | Vite+ and pnpm workspace structure and conventions |
+| `monorepo` | Workspace packaging, task caching, Rust/Swift alignment, and exceptions (canonical repo rules and `@startingpoint/*` live in `philtzjp/startingpoint`) |
 | `conventions` | Commit message linter CLI |
-| `deploy` | Deploy safety: CI-only `workflow_dispatch` deploys, no `deploy` script name, guarded `deploy:production`, `pnpm pm deploy` |
+| `deploy` | Irreversible production action boundaries and non-`@startingpoint/config` deploy guards (canonical deploy policy lives in `philtzjp/startingpoint`) |
 | `sentry` | Thin Sentry MELT observability for Workers, Browser, Nuxt SSR, and Rust native apps, including sampling, non-panicking error elevation, `Drop` flush, and child `stderr` propagation |
 | `db` | Neon, Cloudflare D1, and Drizzle ORM |
 | `hono` | Hono HTTP APIs and OpenAPI |
@@ -183,9 +183,9 @@ DISABLE_TELEMETRY=1 pnpm dlx skills add philtzjp/skills --list
 | --- | --- |
 | `github` | Git と GitHub の運用規約 |
 | `japanese` | 日本語の文章作成と校正 |
-| `monorepo` | Vite+ と pnpm ワークスペースの構成と運用 |
+| `monorepo` | ワークスペースのパッケージ設計、タスクキャッシュ、Rust・Swift 統一運用、例外（基本構成と `@startingpoint/*` の正本は `philtzjp/startingpoint`） |
 | `conventions` | コミットメッセージ書式の検査器 |
-| `deploy` | デプロイ安全方針。デプロイは CI の `workflow_dispatch` だけ、`deploy` script 名の禁止、ガード付き `deploy:production`、`pnpm pm deploy` |
+| `deploy` | ロールバック不可能な本番操作の確認境界と `@startingpoint/config` 非導入リポジトリでの同等ガード（標準デプロイ方針の正本は `philtzjp/startingpoint`） |
 | `sentry` | Sentry を正本とする薄い MELT 監視方針。流量制御、非例外エラーの `ERROR` 昇格、ガード `Drop` フラッシュ、子プロセス `stderr` 伝播 |
 | `db` | Neon、Cloudflare D1、Drizzle ORM |
 | `hono` | Hono による HTTP API と OpenAPI |
